@@ -145,7 +145,9 @@ def main():
     ai = ROOT / "docs" / "report" / "ai_disclosure.tex"
     lines.append(f"\\newcommand{{\\aiText}}{{\\input{{ai_disclosure.tex}}}}" if ai.exists()
                  else "\\newcommand{\\aiText}{(to be completed)}")
-    (ROOT / "docs" / "report" / "numbers.tex").write_text("\n".join(lines) + "\n")
+    out = ROOT / "docs" / "report" / "numbers.tex"
+    out.parent.mkdir(parents=True, exist_ok=True)   # the report itself is not in the repository
+    out.write_text("\n".join(lines) + "\n")
     print("\n".join(lines[:40]))
 
 

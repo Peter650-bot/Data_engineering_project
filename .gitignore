@@ -23,7 +23,11 @@ Thumbs.db
 *.snm
 # but keep the run logs kept as evidence
 !docs/evidence/*.log
-# build output (scripts/make_overleaf_zip.py)
+# build output
 dist/
-# node packages for the presentation builder (docs/slides/package.json)
-node_modules/
+# the report and the presentation are submitted separately, not kept in the repository
+docs/report/
+docs/slides/
+docs/report.zip
+docs/slides.zip
+scripts/make_overleaf_zip.py

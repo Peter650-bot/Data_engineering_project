@@ -51,7 +51,7 @@ def main():
     out["exposure_bands"] = {"core_lt_0.05": {"cryptic": share(c, 0, 0.05), "other": share(o, 0, 0.05)},
                              "partial_0.05_0.30": {"cryptic": share(c, 0.05, 0.30), "other": share(o, 0.05, 0.30)},
                              "exposed_ge_0.40": {"cryptic": share(c, 0.40, 9), "other": share(o, 0.40, 9)}}
-    # distributions as data (used by the PowerPoint charts in docs/slides/make_slides.js)
+    # distributions as data, for charts built outside matplotlib
     edges = [round(x, 2) for x in np.arange(0, 0.85, 0.05)] + [np.inf]
     labels = [f"{a:.2f}" for a in edges[:-2]] + ["0.80+"]
     out["exposure_hist"] = {"labels": labels, **{

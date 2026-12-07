@@ -57,33 +57,10 @@ Other commands:
 python run_pipeline.py --skip-extract    # re-run transform/test/load from the raw layer (~1-3 min)
 python scripts/check_idempotency.py      # compare the last two runs' table fingerprints
 pytest -q                                # unit tests
-python scripts/make_figures.py           # report figures from the warehouse
+python scripts/make_figures.py           # result figures and docs/evidence/results.json
 python scripts/make_diagrams.py          # architecture and schema diagrams
 python scripts/make_test_catalogue.py    # docs/data_tests.md from the test suite
-python scripts/make_report_numbers.py    # docs/report/numbers.tex: every number in the report
 scripts/screenshot_dashboard.sh python google-chrome   # docs/figures/dashboard*.png (needs Chrome)
-```
-
-### Report and presentation
-
-`docs/report/report.tex` takes every number from the generated
-`docs/report/numbers.tex`, so it always matches the last run. To compile it,
-build an Overleaf project and upload it (Overleaf > New Project > Upload Project):
-
-```bash
-python scripts/make_report_numbers.py    # numbers from the last run
-python scripts/make_overleaf_zip.py      # -> dist/overleaf_project.zip (flat layout, paths rewritten)
-```
-
-In Overleaf use pdfLaTeX with `report.tex` as the main document.
-
-The presentation is a PowerPoint deck, `docs/slides/cryptic_sites_presentation.pptx`
-(with a PDF export beside it), built from the same results with native charts and
-speaker notes. To rebuild it after a run (needs Node.js):
-
-```bash
-python scripts/make_figures.py           # results.json, including the chart data
-cd docs/slides && npm install && node make_slides.js
 ```
 
 `run_pipeline.py` exits with 0 on success, 1 if a *stop* data test failed (the
@@ -128,8 +105,8 @@ src/quality/             data-test framework, the test suite, quarantine
 src/load/                star schema model, schema.sql, DuckDB loader
 dashboard/app.py         the Dash application
 tests/                   unit tests (pytest)
-scripts/                 diagrams, figures, report numbers, idempotency check, test catalogue
-docs/                    business rules, data tests, diagrams, figures, evidence, report, slides
+scripts/                 diagrams, figures, idempotency check, test catalogue, screenshot
+docs/                    business rules, data tests, diagrams, figures, evidence of the final run
 .github/workflows/ci.yml continuous integration (unit tests + small end-to-end run)
 data/, logs/             generated, not committed
 ```
@@ -139,3 +116,14 @@ data/, logs/             generated, not committed
 All settings are optional and read from `.env` (see `.env.example`): a contact
 address for the User-Agent, the number of proteins, rate limits and workers, and
 the data directory. No secret is required by any source; `.env` is git-ignored.
+
+## AI assistant disclosure
+
+I used Claude (Opus 5.5) as a coding assistant.
+
+The project design (question, sources, schema, tests and dashboard content) comes
+from my proposal and the instructor's review of it. From that proposal, the review
+comments, my proposal-stage extractor (`extract.py`) and my research code (whose
+Shrake–Rupley and residue-parsing approach was reused), the assistant generated
+most of the pipeline code and the unit tests. Every number in the report is
+generated from the warehouse by `scripts/make_report_numbers.py`.
