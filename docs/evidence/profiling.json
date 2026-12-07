@@ -1,0 +1,832 @@
+{
+ "stg_cryptobench_pair": {
+  "rows": 5197,
+  "columns": {
+   "pair_id": {
+    "dtype": "object",
+    "nulls": 0,
+    "null_pct": 0.0,
+    "distinct": 5197,
+    "top": {
+     "9bhr|B|8ood|A|VY3|A|1510": 1,
+     "1a4u|B|1b14|A|NAD|A|255": 1,
+     "1a4u|B|1b15|A|NAE|A|255": 1,
+     "1a4u|B|1b16|A|NAQ|A|600": 1,
+     "1a4u|B|1b2l|A|CYH|A|256": 1
+    }
+   },
+   "apo_pdb_id": {
+    "dtype": "object",
+    "nulls": 0,
+    "null_pct": 0.0,
+    "distinct": 1107,
+    "top": {
+     "1xgd": 173,
+     "2b23": 167,
+     "4pnt": 150,
+     "1g1o": 147,
+     "4ilg": 109
+    }
+   },
+   "apo_chains": {
+    "dtype": "object",
+    "nulls": 0,
+    "null_pct": 0.0,
+    "distinct": 56,
+    "top": {
+     "A": 2560,
+     "B": 1229,
+     "C": 328,
+     "D": 328,
+     "A-B": 239
+    }
+   },
+   "holo_pdb_id": {
+    "dtype": "object",
+    "nulls": 0,
+    "null_pct": 0.0,
+    "distinct": 3899,
+    "top": {
+     "1e5q": 16,
+     "3n7u": 10,
+     "7alq": 10,
+     "5e7z": 9,
+     "8r03": 9
+    }
+   },
+   "holo_chain": {
+    "dtype": "object",
+    "nulls": 0,
+    "null_pct": 0.0,
+    "distinct": 90,
+    "top": {
+     "A": 3079,
+     "B": 890,
+     "A-B": 247,
+     "C": 232,
+     "D": 153
+    }
+   },
+   "ligand": {
+    "dtype": "object",
+    "nulls": 0,
+    "null_pct": 0.0,
+    "distinct": 2404,
+    "top": {
+     "NAP": 265,
+     "ADP": 109,
+     "GLC": 101,
+     "NDP": 77,
+     "BGC": 66
+    }
+   },
+   "ligand_chain": {
+    "dtype": "object",
+    "nulls": 0,
+    "null_pct": 0.0,
+    "distinct": 37,
+    "top": {
+     "A": 3110,
+     "B": 1042,
+     "C": 389,
+     "D": 242,
+     "E": 95
+    }
+   },
+   "ligand_index": {
+    "dtype": "object",
+    "nulls": 0,
+    "null_pct": 0.0,
+    "distinct": 553,
+    "top": {
+     "401": 496,
+     "301": 351,
+     "201": 332,
+     "601": 259,
+     "501": 233
+    }
+   },
+   "uniprot_id": {
+    "dtype": "object",
+    "nulls": 0,
+    "null_pct": 0.0,
+    "distinct": 1110,
+    "top": {
+     "P15121": 173,
+     "P03372": 167,
+     "Q9H2K2": 150,
+     "P02766": 147,
+     "P32357": 109
+    }
+   },
+   "prmsd": {
+    "dtype": "float64",
+    "nulls": 0,
+    "null_pct": 0.0,
+    "distinct": 408,
+    "min": 2.01,
+    "max": 10.74,
+    "mean": 2.9745,
+    "median": 2.73
+   },
+   "is_main_holo": {
+    "dtype": "bool",
+    "nulls": 0,
+    "null_pct": 0.0,
+    "distinct": 2,
+    "true": 1107
+   },
+   "n_pocket_residues": {
+    "dtype": "int64",
+    "nulls": 0,
+    "null_pct": 0.0,
+    "distinct": 39,
+    "min": 2.0,
+    "max": 40.0,
+    "mean": 16.6392,
+    "median": 16.0
+   }
+  }
+ },
+ "stg_cryptobench_pocket_residue": {
+  "rows": 86474,
+  "columns": {
+   "pair_id": {
+    "dtype": "object",
+    "nulls": 0,
+    "null_pct": 0.0,
+    "distinct": 5197,
+    "top": {
+     "1j8f|C|6l71|A|YDD|C|402": 40,
+     "7qni|AAA|7qnj|AAA|NAD|AAA|403": 39,
+     "7qni|AAA|7qlg|AAA|NAI|AAA|401": 38,
+     "7qni|AAA|7r0p|AAA|NAD|AAA|501": 38,
+     "7qni|AAA|7qnj|BBB|NAD|BBB|907": 38
+    }
+   },
+   "apo_pdb_id": {
+    "dtype": "object",
+    "nulls": 0,
+    "null_pct": 0.0,
+    "distinct": 1107,
+    "top": {
+     "1xgd": 5456,
+     "2b23": 3914,
+     "4eiz": 2952,
+     "4pnt": 2486,
+     "2g5l": 1811
+    }
+   },
+   "selection_token": {
+    "dtype": "object",
+    "nulls": 0,
+    "null_pct": 0.0,
+    "distinct": 3890,
+    "top": {
+     "A_110": 442,
+     "A_43": 433,
+     "A_48": 401,
+     "A_77": 369,
+     "A_92": 339
+    }
+   },
+   "auth_chain": {
+    "dtype": "object",
+    "nulls": 0,
+    "null_pct": 0.0,
+    "distinct": 30,
+    "top": {
+     "A": 46563,
+     "B": 22426,
+     "C": 6055,
+     "D": 5682,
+     "E": 2047
+    }
+   },
+   "auth_seq_id": {
+    "dtype": "Int64",
+    "nulls": 0,
+    "null_pct": 0.0,
+    "distinct": 1306,
+    "min": 0.0,
+    "max": 2482.0,
+    "mean": 261.7332,
+    "median": 172.0
+   },
+   "ins_code": {
+    "dtype": "object",
+    "nulls": 0,
+    "null_pct": 0.0,
+    "distinct": 5,
+    "top": {
+     "": 86456,
+     "A": 9,
+     "D": 5,
+     "F": 2,
+     "B": 2
+    }
+   },
+   "dq_issue": {
+    "dtype": "object",
+    "nulls": 86474,
+    "null_pct": 100.0,
+    "distinct": 0,
+    "top": {}
+   }
+  }
+ },
+ "stg_pdbe_conservation": {
+  "rows": 348957,
+  "columns": {
+   "pdb_id": {
+    "dtype": "object",
+    "nulls": 0,
+    "null_pct": 0.0,
+    "distinct": 1107,
+    "top": {
+     "6kqf": 2630,
+     "2po4": 1077,
+     "7oum": 1054,
+     "6j35": 1052,
+     "5ytb": 1016
+    }
+   },
+   "entity_id": {
+    "dtype": "object",
+    "nulls": 0,
+    "null_pct": 0.0,
+    "distinct": 9,
+    "top": {
+     "1": 332287,
+     "2": 10523,
+     "3": 4981,
+     "6": 544,
+     "4": 241
+    }
+   },
+   "seq_index": {
+    "dtype": "Int64",
+    "nulls": 0,
+    "null_pct": 0.0,
+    "distinct": 1520,
+    "min": 1.0,
+    "max": 1520.0,
+    "mean": 199.5545,
+    "median": 166.0
+   },
+   "conservation_score": {
+    "dtype": "float64",
+    "nulls": 0,
+    "null_pct": 0.0,
+    "distinct": 10,
+    "min": 0.0,
+    "max": 9.0,
+    "mean": 0.4478,
+    "median": 0.0
+   },
+   "reported_length": {
+    "dtype": "Int64",
+    "nulls": 0,
+    "null_pct": 0.0,
+    "distinct": 474,
+    "min": 21.0,
+    "max": 1517.0,
+    "mean": 393.128,
+    "median": 355.0
+   }
+  }
+ },
+ "stg_rcsb_cath_domain": {
+  "rows": 1533,
+  "columns": {
+   "pdb_id": {
+    "dtype": "object",
+    "nulls": 0,
+    "null_pct": 0.0,
+    "distinct": 872,
+    "top": {
+     "1tjv": 9,
+     "1wzl": 8,
+     "4yb7": 6,
+     "3bgl": 6,
+     "2hvg": 6
+    }
+   },
+   "auth_chain": {
+    "dtype": "object",
+    "nulls": 0,
+    "null_pct": 0.0,
+    "distinct": 22,
+    "top": {
+     "A": 840,
+     "B": 405,
+     "C": 99,
+     "D": 82,
+     "E": 26
+    }
+   },
+   "domain_id": {
+    "dtype": "object",
+    "nulls": 15,
+    "null_pct": 0.98,
+    "distinct": 1377,
+    "top": {
+     "domain 1": 54,
+     "Chain A": 53,
+     "domain 2": 19,
+     "Domain 2": 8,
+     "Domain 3": 7
+    }
+   },
+   "segment_no": {
+    "dtype": "int64",
+    "nulls": 0,
+    "null_pct": 0.0,
+    "distinct": 1,
+    "min": 1.0,
+    "max": 1.0,
+    "mean": 1.0,
+    "median": 1.0
+   },
+   "superfamily_id": {
+    "dtype": "object",
+    "nulls": 0,
+    "null_pct": 0.0,
+    "distinct": 527,
+    "top": {
+     "3.40.50.720": 58,
+     "3.30.200.20": 44,
+     "1.10.510.10": 43,
+     "3.40.50.300": 42,
+     "3.40.190.10": 27
+    }
+   },
+   "superfamily_name": {
+    "dtype": "object",
+    "nulls": 234,
+    "null_pct": 15.26,
+    "distinct": 402,
+    "top": {
+     "NAD(P)-binding Rossmann-like Domain": 58,
+     "Phosphorylase Kinase; domain 1": 44,
+     "Transferase(Phosphotransferase) domain 1": 43,
+     "P-loop containing nucleotide triphosphate hydrolases": 42,
+     "Immunoglobulins": 27
+    }
+   },
+   "class_id": {
+    "dtype": "object",
+    "nulls": 0,
+    "null_pct": 0.0,
+    "distinct": 5,
+    "top": {
+     "3": 919,
+     "1": 307,
+     "2": 296,
+     "6": 7,
+     "4": 4
+    }
+   },
+   "class_name": {
+    "dtype": "object",
+    "nulls": 0,
+    "null_pct": 0.0,
+    "distinct": 5,
+    "top": {
+     "Alpha Beta": 919,
+     "Mainly Alpha": 307,
+     "Mainly Beta": 296,
+     "Special": 7,
+     "Few Secondary Structures": 4
+    }
+   },
+   "architecture_id": {
+    "dtype": "object",
+    "nulls": 0,
+    "null_pct": 0.0,
+    "distinct": 31,
+    "top": {
+     "3.40": 422,
+     "3.30": 236,
+     "1.10": 214,
+     "3.90": 110,
+     "2.60": 101
+    }
+   },
+   "architecture_name": {
+    "dtype": "object",
+    "nulls": 0,
+    "null_pct": 0.0,
+    "distinct": 30,
+    "top": {
+     "3-Layer(aba) Sandwich": 422,
+     "2-Layer Sandwich": 236,
+     "Orthogonal Bundle": 214,
+     "Alpha-Beta Complex": 110,
+     "Sandwich": 101
+    }
+   },
+   "topology_id": {
+    "dtype": "object",
+    "nulls": 0,
+    "null_pct": 0.0,
+    "distinct": 306,
+    "top": {
+     "3.40.50": 295,
+     "3.20.20": 66,
+     "2.60.40": 58,
+     "3.30.200": 46,
+     "1.10.510": 43
+    }
+   },
+   "topology_name": {
+    "dtype": "object",
+    "nulls": 0,
+    "null_pct": 0.0,
+    "distinct": 288,
+    "top": {
+     "Rossmann fold": 295,
+     "TIM Barrel": 66,
+     "Immunoglobulin-like": 58,
+     "Phosphorylase Kinase": 46,
+     "Transferase(Phosphotransferase)": 43
+    }
+   },
+   "beg_seq_id": {
+    "dtype": "Int64",
+    "nulls": 0,
+    "null_pct": 0.0,
+    "distinct": 304,
+    "min": 1.0,
+    "max": 951.0,
+    "mean": 75.3151,
+    "median": 13.0
+   },
+   "end_seq_id": {
+    "dtype": "Int64",
+    "nulls": 0,
+    "null_pct": 0.0,
+    "distinct": 483,
+    "min": 10.0,
+    "max": 1083.0,
+    "mean": 237.3646,
+    "median": 215.0
+   }
+  }
+ },
+ "stg_rcsb_chain": {
+  "rows": 1281,
+  "columns": {
+   "pdb_id": {
+    "dtype": "object",
+    "nulls": 0,
+    "null_pct": 0.0,
+    "distinct": 1107,
+    "top": {
+     "4z0y": 4,
+     "4fl8": 4,
+     "5w97": 3,
+     "1tjv": 3,
+     "6cwj": 3
+    }
+   },
+   "auth_chain": {
+    "dtype": "object",
+    "nulls": 0,
+    "null_pct": 0.0,
+    "distinct": 30,
+    "top": {
+     "A": 666,
+     "B": 336,
+     "C": 100,
+     "D": 72,
+     "F": 21
+    }
+   },
+   "asym_id": {
+    "dtype": "object",
+    "nulls": 0,
+    "null_pct": 0.0,
+    "distinct": 20,
+    "top": {
+     "A": 683,
+     "B": 339,
+     "C": 109,
+     "D": 72,
+     "F": 21
+    }
+   },
+   "entity_id": {
+    "dtype": "object",
+    "nulls": 0,
+    "null_pct": 0.0,
+    "distinct": 9,
+    "top": {
+     "1": 1212,
+     "2": 49,
+     "3": 13,
+     "6": 2,
+     "4": 1
+    }
+   },
+   "uniprot_id": {
+    "dtype": "object",
+    "nulls": 1,
+    "null_pct": 0.08,
+    "distinct": 1116,
+    "top": {
+     "A0A075DN54": 4,
+     "P03367": 4,
+     "Q9WYT0": 3,
+     "Q2RGM7": 3,
+     "P24058": 3
+    }
+   },
+   "n_uniprot_ids": {
+    "dtype": "int64",
+    "nulls": 0,
+    "null_pct": 0.0,
+    "distinct": 3,
+    "min": 0.0,
+    "max": 2.0,
+    "mean": 1.0023,
+    "median": 1.0
+   },
+   "pfam_id": {
+    "dtype": "object",
+    "nulls": 243,
+    "null_pct": 18.97,
+    "distinct": 602,
+    "top": {
+     "PF00069": 24,
+     "PF07714": 21,
+     "PF13561": 11,
+     "PF00439": 10,
+     "PF00440": 8
+    }
+   },
+   "pfam_name": {
+    "dtype": "object",
+    "nulls": 243,
+    "null_pct": 18.97,
+    "distinct": 602,
+    "top": {
+     "Protein kinase domain (Pkinase)": 24,
+     "Protein tyrosine and serine/threonine kinase (PK_Tyr_Ser-Thr)": 21,
+     "Enoyl-(Acyl carrier protein) reductase (adh_short_C2)": 11,
+     "Bromodomain (Bromodomain)": 10,
+     "Bacterial regulatory proteins, tetR family (TetR_N)": 8
+    }
+   },
+   "organism": {
+    "dtype": "object",
+    "nulls": 4,
+    "null_pct": 0.31,
+    "distinct": 424,
+    "top": {
+     "Homo sapiens": 344,
+     "Escherichia coli": 60,
+     "Escherichia coli K-12": 32,
+     "Mycobacterium tuberculosis": 21,
+     "Mycobacterium tuberculosis H37Rv": 20
+    }
+   },
+   "seq_length": {
+    "dtype": "int64",
+    "nulls": 0,
+    "null_pct": 0.0,
+    "distinct": 482,
+    "min": 7.0,
+    "max": 1524.0,
+    "mean": 308.9555,
+    "median": 292.0
+   },
+   "polymer_type": {
+    "dtype": "object",
+    "nulls": 0,
+    "null_pct": 0.0,
+    "distinct": 1,
+    "top": {
+     "Protein": 1281
+    }
+   }
+  }
+ },
+ "stg_rcsb_entry": {
+  "rows": 1107,
+  "columns": {
+   "pdb_id": {
+    "dtype": "object",
+    "nulls": 0,
+    "null_pct": 0.0,
+    "distinct": 1107,
+    "top": {
+     "9bhr": 1,
+     "1a4u": 1,
+     "1a8d": 1,
+     "8onn": 1,
+     "8ogr": 1
+    }
+   },
+   "title": {
+    "dtype": "object",
+    "nulls": 0,
+    "null_pct": 0.0,
+    "distinct": 1107,
+    "top": {
+     "Crystal structure of the WDR domain of human DCAF1 in complex with OICR-40155 compound": 1,
+     "ALCOHOL DEHYDROGENASE FROM DROSOPHILA LEBANONENSIS": 1,
+     "TETANUS TOXIN C FRAGMENT": 1,
+     "Crystal structure of D-amino acid aminotransferase from Aminobacterium colombiense point mutant E113A complexed with 3-aminooxypropionic acid": 1,
+     "PanDDA analysis group deposition -- CdaA in complex with fragment F2X-Entry B07": 1
+    }
+   },
+   "method": {
+    "dtype": "object",
+    "nulls": 0,
+    "null_pct": 0.0,
+    "distinct": 2,
+    "top": {
+     "X-RAY DIFFRACTION": 1099,
+     "ELECTRON MICROSCOPY": 8
+    }
+   },
+   "resolution_a": {
+    "dtype": "float64",
+    "nulls": 0,
+    "null_pct": 0.0,
+    "distinct": 256,
+    "min": 0.701,
+    "max": 2.496,
+    "mean": 1.9648,
+    "median": 2.0
+   },
+   "deposit_date": {
+    "dtype": "object",
+    "nulls": 0,
+    "null_pct": 0.0,
+    "distinct": 1022,
+    "top": {
+     "2005-08-03": 3,
+     "2023-02-03": 3,
+     "2010-06-02": 3,
+     "2022-02-22": 3,
+     "2015-08-25": 3
+    }
+   },
+   "release_date": {
+    "dtype": "object",
+    "nulls": 0,
+    "null_pct": 0.0,
+    "distinct": 770,
+    "top": {
+     "2024-01-10": 4,
+     "2022-12-07": 4,
+     "2021-06-30": 4,
+     "2019-05-29": 4,
+     "2017-05-03": 4
+    }
+   },
+   "n_polymer_entities": {
+    "dtype": "int64",
+    "nulls": 0,
+    "null_pct": 0.0,
+    "distinct": 11,
+    "min": 1.0,
+    "max": 53.0,
+    "mean": 1.3062,
+    "median": 1.0
+   }
+  }
+ },
+ "stg_structure_residue": {
+  "rows": 374438,
+  "columns": {
+   "pdb_id": {
+    "dtype": "object",
+    "nulls": 0,
+    "null_pct": 0.0,
+    "distinct": 1107,
+    "top": {
+     "6kqf": 2598,
+     "3w3g": 1495,
+     "1tjv": 1348,
+     "5hsi": 1199,
+     "1wzl": 1170
+    }
+   },
+   "auth_chain": {
+    "dtype": "object",
+    "nulls": 0,
+    "null_pct": 0.0,
+    "distinct": 30,
+    "top": {
+     "A": 203497,
+     "B": 99317,
+     "C": 27868,
+     "D": 20912,
+     "E": 4732
+    }
+   },
+   "auth_seq_id": {
+    "dtype": "int64",
+    "nulls": 0,
+    "null_pct": 0.0,
+    "distinct": 2522,
+    "min": -37.0,
+    "max": 4168.0,
+    "mean": 252.2203,
+    "median": 192.0
+   },
+   "ins_code": {
+    "dtype": "object",
+    "nulls": 0,
+    "null_pct": 0.0,
+    "distinct": 11,
+    "top": {
+     "": 374242,
+     "P": 88,
+     "A": 44,
+     "B": 23,
+     "C": 14
+    }
+   },
+   "label_seq_id": {
+    "dtype": "Int64",
+    "nulls": 0,
+    "null_pct": 0.0,
+    "distinct": 1488,
+    "min": 1.0,
+    "max": 1502.0,
+    "mean": 197.7305,
+    "median": 165.0
+   },
+   "entity_id": {
+    "dtype": "object",
+    "nulls": 0,
+    "null_pct": 0.0,
+    "distinct": 9,
+    "top": {
+     "1": 357331,
+     "2": 11051,
+     "3": 4895,
+     "6": 538,
+     "4": 241
+    }
+   },
+   "resname_observed": {
+    "dtype": "object",
+    "nulls": 0,
+    "null_pct": 0.0,
+    "distinct": 45,
+    "top": {
+     "LEU": 35395,
+     "ALA": 30970,
+     "GLY": 27667,
+     "VAL": 26745,
+     "GLU": 24666
+    }
+   },
+   "resname": {
+    "dtype": "object",
+    "nulls": 4,
+    "null_pct": 0.0,
+    "distinct": 20,
+    "top": {
+     "LEU": 35395,
+     "ALA": 30970,
+     "GLY": 27667,
+     "VAL": 26745,
+     "GLU": 24667
+    }
+   },
+   "is_modified": {
+    "dtype": "bool",
+    "nulls": 0,
+    "null_pct": 0.0,
+    "distinct": 2,
+    "true": 496
+   },
+   "n_atoms": {
+    "dtype": "int64",
+    "nulls": 0,
+    "null_pct": 0.0,
+    "distinct": 17,
+    "min": 1.0,
+    "max": 24.0,
+    "mean": 7.8291,
+    "median": 8.0
+   },
+   "sasa_a2": {
+    "dtype": "float64",
+    "nulls": 0,
+    "null_pct": 0.0,
+    "distinct": 121736,
+    "min": 0.0,
+    "max": 288.5668337268171,
+    "mean": 46.4703,
+    "median": 34.032244897807516
+   }
+  }
+ }
+}

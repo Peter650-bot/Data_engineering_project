@@ -1,0 +1,976 @@
+{
+ "proteins": 1276,
+ "residues": 372416,
+ "cryptic_residues": 20137,
+ "pct_cryptic": 5.41,
+ "rel_exposure": {
+  "median_cryptic": 0.168,
+  "median_other": 0.185,
+  "mean_cryptic": 0.223,
+  "mean_other": 0.237,
+  "mannwhitney_p": 0.0021305331554358304,
+  "auc_like": 0.506
+ },
+ "conservation_score": {
+  "median_cryptic": 1.0,
+  "median_other": 0.0,
+  "mean_cryptic": 0.985,
+  "mean_other": 0.434,
+  "mannwhitney_p": 0.0,
+  "auc_like": 0.634
+ },
+ "exposure_bands": {
+  "core_lt_0.05": {
+   "cryptic": 20.2,
+   "other": 29.4
+  },
+  "partial_0.05_0.30": {
+   "cryptic": 50.1,
+   "other": 34.8
+  },
+  "exposed_ge_0.40": {
+   "cryptic": 18.9,
+   "other": 24.6
+  }
+ },
+ "pct_buried": {
+  "cryptic": 63.8,
+  "other": 58.2
+ },
+ "enrichment": [
+  {
+   "code3": "GLU",
+   "n_cryptic": 917,
+   "n_other": 23608,
+   "ratio": 0.68
+  },
+  {
+   "code3": "PRO",
+   "n_cryptic": 652,
+   "n_other": 16702,
+   "ratio": 0.683
+  },
+  {
+   "code3": "ALA",
+   "n_cryptic": 1202,
+   "n_other": 29605,
+   "ratio": 0.71
+  },
+  {
+   "code3": "VAL",
+   "n_cryptic": 1161,
+   "n_other": 25482,
+   "ratio": 0.797
+  },
+  {
+   "code3": "LEU",
+   "n_cryptic": 1629,
+   "n_other": 33606,
+   "ratio": 0.848
+  },
+  {
+   "code3": "LYS",
+   "n_cryptic": 991,
+   "n_other": 20399,
+   "ratio": 0.85
+  },
+  {
+   "code3": "GLN",
+   "n_cryptic": 666,
+   "n_other": 12972,
+   "ratio": 0.898
+  },
+  {
+   "code3": "ILE",
+   "n_cryptic": 1083,
+   "n_other": 20364,
+   "ratio": 0.93
+  },
+  {
+   "code3": "ASP",
+   "n_cryptic": 1144,
+   "n_other": 20691,
+   "ratio": 0.967
+  },
+  {
+   "code3": "THR",
+   "n_cryptic": 1089,
+   "n_other": 18684,
+   "ratio": 1.02
+  },
+  {
+   "code3": "ASN",
+   "n_cryptic": 854,
+   "n_other": 14446,
+   "ratio": 1.034
+  },
+  {
+   "code3": "SER",
+   "n_cryptic": 1219,
+   "n_other": 20048,
+   "ratio": 1.064
+  },
+  {
+   "code3": "CYS",
+   "n_cryptic": 292,
+   "n_other": 4465,
+   "ratio": 1.144
+  },
+  {
+   "code3": "GLY",
+   "n_cryptic": 1724,
+   "n_other": 25780,
+   "ratio": 1.17
+  },
+  {
+   "code3": "ARG",
+   "n_cryptic": 1374,
+   "n_other": 17878,
+   "ratio": 1.344
+  },
+  {
+   "code3": "MET",
+   "n_cryptic": 612,
+   "n_other": 7927,
+   "ratio": 1.351
+  },
+  {
+   "code3": "PHE",
+   "n_cryptic": 1205,
+   "n_other": 14487,
+   "ratio": 1.455
+  },
+  {
+   "code3": "HIS",
+   "n_cryptic": 690,
+   "n_other": 8180,
+   "ratio": 1.476
+  },
+  {
+   "code3": "TYR",
+   "n_cryptic": 1079,
+   "n_other": 12169,
+   "ratio": 1.551
+  },
+  {
+   "code3": "TRP",
+   "n_cryptic": 554,
+   "n_other": 4786,
+   "ratio": 2.025
+  }
+ ],
+ "families": {
+  "n_families_total": 526,
+  "n_families_min_size": 60,
+  "min_proteins": 5,
+  "table": [
+   {
+    "superfamily_id": "1.10.10.10",
+    "superfamily_name": "Winged helix-like DNA-binding domain superfamily/Winged helix DNA-binding domain",
+    "n_proteins": 14,
+    "n_proteins_with_cryptic": 9,
+    "n_cryptic": 46,
+    "n_other": 1077,
+    "d_exposure": -0.21,
+    "d_conservation": 0.536,
+    "mean_cons_cryptic": 1.07,
+    "mean_cons_other": 0.53
+   },
+   {
+    "superfamily_id": "3.30.470.20",
+    "superfamily_name": "ATP-grasp fold, B domain",
+    "n_proteins": 6,
+    "n_proteins_with_cryptic": 4,
+    "n_cryptic": 6,
+    "n_other": 185,
+    "d_exposure": -0.167,
+    "d_conservation": -0.088,
+    "mean_cons_cryptic": 0.33,
+    "mean_cons_other": 0.42
+   },
+   {
+    "superfamily_id": "2.40.128.20",
+    "superfamily_name": "Calycin beta-barrel core domain",
+    "n_proteins": 9,
+    "n_proteins_with_cryptic": 9,
+    "n_cryptic": 152,
+    "n_other": 1260,
+    "d_exposure": -0.154,
+    "d_conservation": 0.059,
+    "mean_cons_cryptic": 0.48,
+    "mean_cons_other": 0.42
+   },
+   {
+    "superfamily_id": "3.30.200.20",
+    "superfamily_name": "Phosphorylase Kinase; domain 1",
+    "n_proteins": 44,
+    "n_proteins_with_cryptic": 41,
+    "n_cryptic": 615,
+    "n_other": 3018,
+    "d_exposure": -0.127,
+    "d_conservation": 0.657,
+    "mean_cons_cryptic": 0.97,
+    "mean_cons_other": 0.31
+   },
+   {
+    "superfamily_id": "2.60.120.10",
+    "superfamily_name": "Jelly Rolls",
+    "n_proteins": 8,
+    "n_proteins_with_cryptic": 7,
+    "n_cryptic": 98,
+    "n_other": 1270,
+    "d_exposure": -0.118,
+    "d_conservation": 1.068,
+    "mean_cons_cryptic": 1.46,
+    "mean_cons_other": 0.39
+   },
+   {
+    "superfamily_id": "3.40.30.10",
+    "superfamily_name": "Glutaredoxin",
+    "n_proteins": 12,
+    "n_proteins_with_cryptic": 9,
+    "n_cryptic": 131,
+    "n_other": 1588,
+    "d_exposure": -0.112,
+    "d_conservation": 0.677,
+    "mean_cons_cryptic": 1.11,
+    "mean_cons_other": 0.44
+   },
+   {
+    "superfamily_id": "1.10.565.10",
+    "superfamily_name": "Retinoid X Receptor",
+    "n_proteins": 5,
+    "n_proteins_with_cryptic": 5,
+    "n_cryptic": 195,
+    "n_other": 976,
+    "d_exposure": -0.107,
+    "d_conservation": -0.046,
+    "mean_cons_cryptic": 0.42,
+    "mean_cons_other": 0.46
+   },
+   {
+    "superfamily_id": "1.10.357.10",
+    "superfamily_name": "Tetracycline Repressor, domain 2",
+    "n_proteins": 8,
+    "n_proteins_with_cryptic": 8,
+    "n_cryptic": 151,
+    "n_other": 1137,
+    "d_exposure": -0.105,
+    "d_conservation": -0.158,
+    "mean_cons_cryptic": 0.23,
+    "mean_cons_other": 0.39
+   },
+   {
+    "superfamily_id": "3.40.50.1860",
+    "superfamily_name": "unnamed superfamily",
+    "n_proteins": 5,
+    "n_proteins_with_cryptic": 5,
+    "n_cryptic": 59,
+    "n_other": 998,
+    "d_exposure": -0.089,
+    "d_conservation": 0.766,
+    "mean_cons_cryptic": 1.24,
+    "mean_cons_other": 0.47
+   },
+   {
+    "superfamily_id": "3.30.70.120",
+    "superfamily_name": "unnamed superfamily",
+    "n_proteins": 5,
+    "n_proteins_with_cryptic": 5,
+    "n_cryptic": 55,
+    "n_other": 385,
+    "d_exposure": -0.085,
+    "d_conservation": 0.306,
+    "mean_cons_cryptic": 0.62,
+    "mean_cons_other": 0.31
+   },
+   {
+    "superfamily_id": "3.90.1150.10",
+    "superfamily_name": "Aspartate Aminotransferase, domain 1",
+    "n_proteins": 17,
+    "n_proteins_with_cryptic": 8,
+    "n_cryptic": 24,
+    "n_other": 1267,
+    "d_exposure": -0.082,
+    "d_conservation": 0.46,
+    "mean_cons_cryptic": 0.83,
+    "mean_cons_other": 0.37
+   },
+   {
+    "superfamily_id": "1.10.600.10",
+    "superfamily_name": "Farnesyl Diphosphate Synthase",
+    "n_proteins": 8,
+    "n_proteins_with_cryptic": 7,
+    "n_cryptic": 143,
+    "n_other": 2073,
+    "d_exposure": -0.071,
+    "d_conservation": 1.501,
+    "mean_cons_cryptic": 1.9,
+    "mean_cons_other": 0.4
+   },
+   {
+    "superfamily_id": "3.40.50.150",
+    "superfamily_name": "Vaccinia Virus protein VP39",
+    "n_proteins": 22,
+    "n_proteins_with_cryptic": 21,
+    "n_cryptic": 420,
+    "n_other": 3957,
+    "d_exposure": -0.067,
+    "d_conservation": 0.862,
+    "mean_cons_cryptic": 1.32,
+    "mean_cons_other": 0.46
+   },
+   {
+    "superfamily_id": "2.40.70.10",
+    "superfamily_name": "Acid Proteases",
+    "n_proteins": 8,
+    "n_proteins_with_cryptic": 8,
+    "n_cryptic": 137,
+    "n_other": 1574,
+    "d_exposure": -0.056,
+    "d_conservation": 0.391,
+    "mean_cons_cryptic": 0.85,
+    "mean_cons_other": 0.46
+   },
+   {
+    "superfamily_id": "3.30.930.10",
+    "superfamily_name": "Bira Bifunctional Protein; Domain 2",
+    "n_proteins": 5,
+    "n_proteins_with_cryptic": 5,
+    "n_cryptic": 101,
+    "n_other": 968,
+    "d_exposure": -0.05,
+    "d_conservation": 1.128,
+    "mean_cons_cryptic": 1.58,
+    "mean_cons_other": 0.46
+   },
+   {
+    "superfamily_id": "1.10.510.10",
+    "superfamily_name": "Transferase(Phosphotransferase) domain 1",
+    "n_proteins": 43,
+    "n_proteins_with_cryptic": 41,
+    "n_cryptic": 528,
+    "n_other": 7135,
+    "d_exposure": -0.047,
+    "d_conservation": 0.645,
+    "mean_cons_cryptic": 1.16,
+    "mean_cons_other": 0.51
+   },
+   {
+    "superfamily_id": "2.30.110.10",
+    "superfamily_name": "Electron Transport, Fmn-binding Protein; Chain A",
+    "n_proteins": 5,
+    "n_proteins_with_cryptic": 5,
+    "n_cryptic": 75,
+    "n_other": 647,
+    "d_exposure": -0.046,
+    "d_conservation": 0.364,
+    "mean_cons_cryptic": 0.76,
+    "mean_cons_other": 0.4
+   },
+   {
+    "superfamily_id": "3.40.430.10",
+    "superfamily_name": "Dihydrofolate Reductase, subunit A",
+    "n_proteins": 5,
+    "n_proteins_with_cryptic": 3,
+    "n_cryptic": 111,
+    "n_other": 701,
+    "d_exposure": -0.045,
+    "d_conservation": 0.637,
+    "mean_cons_cryptic": 0.98,
+    "mean_cons_other": 0.35
+   },
+   {
+    "superfamily_id": "3.30.230.10",
+    "superfamily_name": "unnamed superfamily",
+    "n_proteins": 5,
+    "n_proteins_with_cryptic": 5,
+    "n_cryptic": 49,
+    "n_other": 853,
+    "d_exposure": -0.045,
+    "d_conservation": 0.882,
+    "mean_cons_cryptic": 1.33,
+    "mean_cons_other": 0.44
+   },
+   {
+    "superfamily_id": "3.30.420.10",
+    "superfamily_name": "Ribonuclease H-like superfamily/Ribonuclease H",
+    "n_proteins": 6,
+    "n_proteins_with_cryptic": 3,
+    "n_cryptic": 34,
+    "n_other": 1048,
+    "d_exposure": -0.04,
+    "d_conservation": 0.572,
+    "mean_cons_cryptic": 0.91,
+    "mean_cons_other": 0.34
+   },
+   {
+    "superfamily_id": "3.40.640.10",
+    "superfamily_name": "Type I PLP-dependent aspartate aminotransferase-like (Major domain)",
+    "n_proteins": 17,
+    "n_proteins_with_cryptic": 17,
+    "n_cryptic": 157,
+    "n_other": 3988,
+    "d_exposure": -0.034,
+    "d_conservation": 1.056,
+    "mean_cons_cryptic": 1.6,
+    "mean_cons_other": 0.54
+   },
+   {
+    "superfamily_id": "3.90.226.10",
+    "superfamily_name": "2-enoyl-CoA Hydratase; Chain A, domain 1",
+    "n_proteins": 8,
+    "n_proteins_with_cryptic": 6,
+    "n_cryptic": 102,
+    "n_other": 1495,
+    "d_exposure": -0.028,
+    "d_conservation": 0.321,
+    "mean_cons_cryptic": 0.82,
+    "mean_cons_other": 0.5
+   },
+   {
+    "superfamily_id": "3.40.50.1820",
+    "superfamily_name": "Alpha/Beta hydrolase fold, catalytic domain",
+    "n_proteins": 16,
+    "n_proteins_with_cryptic": 15,
+    "n_cryptic": 224,
+    "n_other": 4087,
+    "d_exposure": -0.028,
+    "d_conservation": 0.158,
+    "mean_cons_cryptic": 0.62,
+    "mean_cons_other": 0.46
+   },
+   {
+    "superfamily_id": "3.40.50.2300",
+    "superfamily_name": "Response regulator",
+    "n_proteins": 8,
+    "n_proteins_with_cryptic": 8,
+    "n_cryptic": 86,
+    "n_other": 1317,
+    "d_exposure": -0.027,
+    "d_conservation": 0.34,
+    "mean_cons_cryptic": 0.76,
+    "mean_cons_other": 0.42
+   },
+   {
+    "superfamily_id": "3.40.50.720",
+    "superfamily_name": "NAD(P)-binding Rossmann-like Domain",
+    "n_proteins": 50,
+    "n_proteins_with_cryptic": 48,
+    "n_cryptic": 1049,
+    "n_other": 8941,
+    "d_exposure": -0.027,
+    "d_conservation": 0.591,
+    "mean_cons_cryptic": 1.01,
+    "mean_cons_other": 0.42
+   },
+   {
+    "superfamily_id": "2.80.10.50",
+    "superfamily_name": "unnamed superfamily",
+    "n_proteins": 10,
+    "n_proteins_with_cryptic": 8,
+    "n_cryptic": 80,
+    "n_other": 1758,
+    "d_exposure": -0.026,
+    "d_conservation": -0.053,
+    "mean_cons_cryptic": 0.4,
+    "mean_cons_other": 0.45
+   },
+   {
+    "superfamily_id": "3.40.710.10",
+    "superfamily_name": "DD-peptidase/beta-lactamase superfamily",
+    "n_proteins": 10,
+    "n_proteins_with_cryptic": 9,
+    "n_cryptic": 119,
+    "n_other": 2351,
+    "d_exposure": -0.026,
+    "d_conservation": 0.962,
+    "mean_cons_cryptic": 1.45,
+    "mean_cons_other": 0.48
+   },
+   {
+    "superfamily_id": "3.40.630.30",
+    "superfamily_name": "Gcn5-related N-acetyltransferase (GNAT)",
+    "n_proteins": 6,
+    "n_proteins_with_cryptic": 6,
+    "n_cryptic": 139,
+    "n_other": 775,
+    "d_exposure": -0.025,
+    "d_conservation": 0.685,
+    "mean_cons_cryptic": 1.06,
+    "mean_cons_other": 0.38
+   },
+   {
+    "superfamily_id": "3.20.20.70",
+    "superfamily_name": "Aldolase class I",
+    "n_proteins": 18,
+    "n_proteins_with_cryptic": 17,
+    "n_cryptic": 255,
+    "n_other": 4476,
+    "d_exposure": -0.023,
+    "d_conservation": 0.933,
+    "mean_cons_cryptic": 1.34,
+    "mean_cons_other": 0.41
+   },
+   {
+    "superfamily_id": "1.10.275.10",
+    "superfamily_name": "Fumarase/aspartase (N-terminal domain)",
+    "n_proteins": 5,
+    "n_proteins_with_cryptic": 2,
+    "n_cryptic": 12,
+    "n_other": 494,
+    "d_exposure": -0.016,
+    "d_conservation": 0.835,
+    "mean_cons_cryptic": 1.17,
+    "mean_cons_other": 0.33
+   },
+   {
+    "superfamily_id": "3.20.20.140",
+    "superfamily_name": "Metal-dependent hydrolases",
+    "n_proteins": 7,
+    "n_proteins_with_cryptic": 7,
+    "n_cryptic": 81,
+    "n_other": 2207,
+    "d_exposure": -0.016,
+    "d_conservation": 0.461,
+    "mean_cons_cryptic": 0.91,
+    "mean_cons_other": 0.45
+   },
+   {
+    "superfamily_id": "3.40.1190.20",
+    "superfamily_name": "Ribokinase",
+    "n_proteins": 8,
+    "n_proteins_with_cryptic": 7,
+    "n_cryptic": 110,
+    "n_other": 2034,
+    "d_exposure": -0.015,
+    "d_conservation": 1.089,
+    "mean_cons_cryptic": 1.48,
+    "mean_cons_other": 0.39
+   },
+   {
+    "superfamily_id": "3.90.550.10",
+    "superfamily_name": "Spore Coat Polysaccharide Biosynthesis Protein SpsA; Chain A",
+    "n_proteins": 15,
+    "n_proteins_with_cryptic": 15,
+    "n_cryptic": 284,
+    "n_other": 4010,
+    "d_exposure": -0.012,
+    "d_conservation": 0.572,
+    "mean_cons_cryptic": 1.02,
+    "mean_cons_other": 0.45
+   },
+   {
+    "superfamily_id": "3.30.360.10",
+    "superfamily_name": "Dihydrodipicolinate Reductase; domain 2",
+    "n_proteins": 10,
+    "n_proteins_with_cryptic": 9,
+    "n_cryptic": 70,
+    "n_other": 1437,
+    "d_exposure": -0.011,
+    "d_conservation": 1.286,
+    "mean_cons_cryptic": 1.61,
+    "mean_cons_other": 0.33
+   },
+   {
+    "superfamily_id": "3.30.1490.20",
+    "superfamily_name": "ATP-grasp fold, A domain",
+    "n_proteins": 7,
+    "n_proteins_with_cryptic": 6,
+    "n_cryptic": 57,
+    "n_other": 410,
+    "d_exposure": -0.01,
+    "d_conservation": 0.592,
+    "mean_cons_cryptic": 0.89,
+    "mean_cons_other": 0.3
+   },
+   {
+    "superfamily_id": "3.40.718.10",
+    "superfamily_name": "Isopropylmalate Dehydrogenase",
+    "n_proteins": 5,
+    "n_proteins_with_cryptic": 5,
+    "n_cryptic": 115,
+    "n_other": 1810,
+    "d_exposure": -0.006,
+    "d_conservation": 0.578,
+    "mean_cons_cryptic": 0.95,
+    "mean_cons_other": 0.37
+   },
+   {
+    "superfamily_id": "3.40.50.620",
+    "superfamily_name": "HUPs",
+    "n_proteins": 12,
+    "n_proteins_with_cryptic": 11,
+    "n_cryptic": 135,
+    "n_other": 1868,
+    "d_exposure": -0.003,
+    "d_conservation": 0.731,
+    "mean_cons_cryptic": 1.19,
+    "mean_cons_other": 0.45
+   },
+   {
+    "superfamily_id": "2.40.10.10",
+    "superfamily_name": "Trypsin-like serine proteases",
+    "n_proteins": 12,
+    "n_proteins_with_cryptic": 12,
+    "n_cryptic": 104,
+    "n_other": 1231,
+    "d_exposure": -0.002,
+    "d_conservation": 0.493,
+    "mean_cons_cryptic": 0.92,
+    "mean_cons_other": 0.43
+   },
+   {
+    "superfamily_id": "3.20.20.80",
+    "superfamily_name": "Glycosidases",
+    "n_proteins": 25,
+    "n_proteins_with_cryptic": 19,
+    "n_cryptic": 247,
+    "n_other": 7250,
+    "d_exposure": -0.0,
+    "d_conservation": 1.38,
+    "mean_cons_cryptic": 1.93,
+    "mean_cons_other": 0.55
+   },
+   {
+    "superfamily_id": "1.20.140.10",
+    "superfamily_name": "Butyryl-CoA Dehydrogenase, subunit A, domain 3",
+    "n_proteins": 5,
+    "n_proteins_with_cryptic": 5,
+    "n_cryptic": 39,
+    "n_other": 894,
+    "d_exposure": -0.0,
+    "d_conservation": 0.252,
+    "mean_cons_cryptic": 0.54,
+    "mean_cons_other": 0.29
+   },
+   {
+    "superfamily_id": "3.40.50.1580",
+    "superfamily_name": "Nucleoside phosphorylase domain",
+    "n_proteins": 7,
+    "n_proteins_with_cryptic": 7,
+    "n_cryptic": 119,
+    "n_other": 1474,
+    "d_exposure": 0.002,
+    "d_conservation": 0.959,
+    "mean_cons_cryptic": 1.34,
+    "mean_cons_other": 0.39
+   },
+   {
+    "superfamily_id": "3.40.190.10",
+    "superfamily_name": "Periplasmic binding protein-like II",
+    "n_proteins": 16,
+    "n_proteins_with_cryptic": 13,
+    "n_cryptic": 136,
+    "n_other": 2946,
+    "d_exposure": 0.009,
+    "d_conservation": -0.137,
+    "mean_cons_cryptic": 0.37,
+    "mean_cons_other": 0.5
+   },
+   {
+    "superfamily_id": "3.30.429.10",
+    "superfamily_name": "Macrophage Migration Inhibitory Factor",
+    "n_proteins": 5,
+    "n_proteins_with_cryptic": 5,
+    "n_cryptic": 19,
+    "n_other": 380,
+    "d_exposure": 0.015,
+    "d_conservation": 0.374,
+    "mean_cons_cryptic": 1.0,
+    "mean_cons_other": 0.63
+   },
+   {
+    "superfamily_id": "2.60.120.200",
+    "superfamily_name": "unnamed superfamily",
+    "n_proteins": 16,
+    "n_proteins_with_cryptic": 13,
+    "n_cryptic": 112,
+    "n_other": 3224,
+    "d_exposure": 0.016,
+    "d_conservation": 0.292,
+    "mean_cons_cryptic": 0.77,
+    "mean_cons_other": 0.48
+   },
+   {
+    "superfamily_id": "3.40.50.2000",
+    "superfamily_name": "Glycogen Phosphorylase B;",
+    "n_proteins": 13,
+    "n_proteins_with_cryptic": 12,
+    "n_cryptic": 143,
+    "n_other": 2933,
+    "d_exposure": 0.02,
+    "d_conservation": 0.663,
+    "mean_cons_cryptic": 1.12,
+    "mean_cons_other": 0.46
+   },
+   {
+    "superfamily_id": "3.90.180.10",
+    "superfamily_name": "Medium-chain alcohol dehydrogenases, catalytic domain",
+    "n_proteins": 5,
+    "n_proteins_with_cryptic": 5,
+    "n_cryptic": 70,
+    "n_other": 1375,
+    "d_exposure": 0.02,
+    "d_conservation": 0.088,
+    "mean_cons_cryptic": 0.54,
+    "mean_cons_other": 0.46
+   },
+   {
+    "superfamily_id": "2.40.110.10",
+    "superfamily_name": "Butyryl-CoA Dehydrogenase, subunit A, domain 2",
+    "n_proteins": 5,
+    "n_proteins_with_cryptic": 5,
+    "n_cryptic": 38,
+    "n_other": 511,
+    "d_exposure": 0.026,
+    "d_conservation": 0.098,
+    "mean_cons_cryptic": 0.82,
+    "mean_cons_other": 0.72
+   },
+   {
+    "superfamily_id": "3.40.50.300",
+    "superfamily_name": "P-loop containing nucleotide triphosphate hydrolases",
+    "n_proteins": 40,
+    "n_proteins_with_cryptic": 39,
+    "n_cryptic": 633,
+    "n_other": 8239,
+    "d_exposure": 0.027,
+    "d_conservation": 0.815,
+    "mean_cons_cryptic": 1.3,
+    "mean_cons_other": 0.48
+   },
+   {
+    "superfamily_id": "1.20.920.10",
+    "superfamily_name": "Bromodomain-like",
+    "n_proteins": 8,
+    "n_proteins_with_cryptic": 8,
+    "n_cryptic": 114,
+    "n_other": 779,
+    "d_exposure": 0.035,
+    "d_conservation": 0.436,
+    "mean_cons_cryptic": 0.88,
+    "mean_cons_other": 0.44
+   },
+   {
+    "superfamily_id": "3.40.50.2020",
+    "superfamily_name": "unnamed superfamily",
+    "n_proteins": 8,
+    "n_proteins_with_cryptic": 7,
+    "n_cryptic": 80,
+    "n_other": 1418,
+    "d_exposure": 0.041,
+    "d_conservation": 0.851,
+    "mean_cons_cryptic": 1.24,
+    "mean_cons_other": 0.39
+   },
+   {
+    "superfamily_id": "3.30.420.40",
+    "superfamily_name": "ATPase, nucleotide binding domain",
+    "n_proteins": 10,
+    "n_proteins_with_cryptic": 10,
+    "n_cryptic": 120,
+    "n_other": 2132,
+    "d_exposure": 0.041,
+    "d_conservation": 0.834,
+    "mean_cons_cryptic": 1.31,
+    "mean_cons_other": 0.47
+   },
+   {
+    "superfamily_id": "1.20.200.10",
+    "superfamily_name": "Fumarase/aspartase (Central domain)",
+    "n_proteins": 5,
+    "n_proteins_with_cryptic": 3,
+    "n_cryptic": 12,
+    "n_other": 716,
+    "d_exposure": 0.042,
+    "d_conservation": 0.743,
+    "mean_cons_cryptic": 1.33,
+    "mean_cons_other": 0.59
+   },
+   {
+    "superfamily_id": "3.90.1200.10",
+    "superfamily_name": "Aminoglycoside phosphotransferase (APH), C-terminal lobe",
+    "n_proteins": 6,
+    "n_proteins_with_cryptic": 6,
+    "n_cryptic": 56,
+    "n_other": 934,
+    "d_exposure": 0.053,
+    "d_conservation": 0.534,
+    "mean_cons_cryptic": 0.96,
+    "mean_cons_other": 0.43
+   },
+   {
+    "superfamily_id": "2.160.10.10",
+    "superfamily_name": "Hexapeptide repeat proteins",
+    "n_proteins": 7,
+    "n_proteins_with_cryptic": 7,
+    "n_cryptic": 46,
+    "n_other": 1074,
+    "d_exposure": 0.054,
+    "d_conservation": -0.087,
+    "mean_cons_cryptic": 0.33,
+    "mean_cons_other": 0.41
+   },
+   {
+    "superfamily_id": "3.90.190.10",
+    "superfamily_name": "Protein tyrosine phosphatase superfamily",
+    "n_proteins": 5,
+    "n_proteins_with_cryptic": 5,
+    "n_cryptic": 111,
+    "n_other": 1179,
+    "d_exposure": 0.058,
+    "d_conservation": 0.058,
+    "mean_cons_cryptic": 0.61,
+    "mean_cons_other": 0.55
+   },
+   {
+    "superfamily_id": "3.40.50.1980",
+    "superfamily_name": "Nitrogenase molybdenum iron protein domain",
+    "n_proteins": 6,
+    "n_proteins_with_cryptic": 6,
+    "n_cryptic": 97,
+    "n_other": 1435,
+    "d_exposure": 0.067,
+    "d_conservation": -0.383,
+    "mean_cons_cryptic": 0.08,
+    "mean_cons_other": 0.47
+   },
+   {
+    "superfamily_id": "2.30.30.140",
+    "superfamily_name": "unnamed superfamily",
+    "n_proteins": 8,
+    "n_proteins_with_cryptic": 6,
+    "n_cryptic": 41,
+    "n_other": 618,
+    "d_exposure": 0.073,
+    "d_conservation": 1.208,
+    "mean_cons_cryptic": 1.76,
+    "mean_cons_other": 0.55
+   },
+   {
+    "superfamily_id": "2.30.29.30",
+    "superfamily_name": "Pleckstrin-homology domain (PH domain)/Phosphotyrosine-binding domain (PTB)",
+    "n_proteins": 5,
+    "n_proteins_with_cryptic": 5,
+    "n_cryptic": 56,
+    "n_other": 507,
+    "d_exposure": 0.087,
+    "d_conservation": 0.072,
+    "mean_cons_cryptic": 0.52,
+    "mean_cons_other": 0.45
+   },
+   {
+    "superfamily_id": "2.60.40.10",
+    "superfamily_name": "Immunoglobulins",
+    "n_proteins": 22,
+    "n_proteins_with_cryptic": 12,
+    "n_cryptic": 73,
+    "n_other": 2771,
+    "d_exposure": 0.107,
+    "d_conservation": -0.031,
+    "mean_cons_cryptic": 0.38,
+    "mean_cons_other": 0.42
+   },
+   {
+    "superfamily_id": "1.20.1050.10",
+    "superfamily_name": "unnamed superfamily",
+    "n_proteins": 5,
+    "n_proteins_with_cryptic": 5,
+    "n_cryptic": 14,
+    "n_other": 569,
+    "d_exposure": 0.109,
+    "d_conservation": -0.224,
+    "mean_cons_cryptic": 0.14,
+    "mean_cons_other": 0.37
+   }
+  ]
+ },
+ "last_run": {
+  "run_id": "20261206T182753Z",
+  "residues_entered": 374438,
+  "residues_loaded": 372416,
+  "residues_quarantined": 2022,
+  "quarantine_rows": 2046
+ },
+ "quarantine_by_test": [
+  {
+   "test_name": "conservation_present_in_range",
+   "source_table": "int_residue",
+   "rows": 1976
+  },
+  {
+   "test_name": "protein_has_conservation",
+   "source_table": "int_residue",
+   "rows": 46
+  },
+  {
+   "test_name": "protein_label_match_rate",
+   "source_table": "int_residue",
+   "rows": 12
+  },
+  {
+   "test_name": "rel_exposure_in_range",
+   "source_table": "int_residue",
+   "rows": 4
+  },
+  {
+   "test_name": "residue_type_accepted",
+   "source_table": "int_residue",
+   "rows": 4
+  },
+  {
+   "test_name": "label_found_in_structure",
+   "source_table": "int_label",
+   "rows": 4
+  }
+ ],
+ "join_checks": [
+  {
+   "join": "J1 residue x rcsb_chain",
+   "left_rows": 374438,
+   "right_rows": 1281,
+   "out_rows": 374438,
+   "matched_rows": 374438,
+   "unmatched_rows": 0
+  },
+  {
+   "join": "J2 residue x pdbe_conservation",
+   "left_rows": 374438,
+   "right_rows": 348957,
+   "out_rows": 374438,
+   "matched_rows": 372416,
+   "unmatched_rows": 2022
+  },
+  {
+   "join": "J3 residue x cryptobench_labels",
+   "left_rows": 374438,
+   "right_rows": 20201,
+   "out_rows": 374438,
+   "matched_rows": 20197,
+   "unmatched_rows": 354241
+  },
+  {
+   "join": "J3b residue x holo_partners_per_chain",
+   "left_rows": 374438,
+   "right_rows": 1281,
+   "out_rows": 374438,
+   "matched_rows": 374438,
+   "unmatched_rows": 0
+  },
+  {
+   "join": "J4 residue x cath_domain (interval)",
+   "left_rows": 374438,
+   "right_rows": 244679,
+   "out_rows": 374438,
+   "matched_rows": 244679,
+   "unmatched_rows": 129759
+  }
+ ],
+ "dim_counts": {
+  "fact_residue": 372416,
+  "dim_protein": 1276,
+  "dim_residue_type": 20,
+  "dim_family": 527
+ }
+}

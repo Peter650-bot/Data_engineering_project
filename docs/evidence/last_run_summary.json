@@ -1,0 +1,21 @@
+{
+ "run_id": "20261206T182753Z",
+ "started_at_utc": "2026-12-06 18:27:53.111233",
+ "finished_at_utc": "2026-12-06 18:41:37.540257",
+ "status": "success",
+ "mode": "full",
+ "n_proteins_requested": 0,
+ "n_targets": 1107,
+ "residues_entered": 374438,
+ "residues_loaded": 372416,
+ "residues_quarantined": 2022,
+ "quarantine_rows": 2046,
+ "fingerprints": {
+  "dim_family": "527:15231450660826472315",
+  "dim_protein": "1276:15249171875330048468",
+  "dim_residue_type": "20:3202437392000990159",
+  "fact_residue": "372416:9328748104368283483"
+ },
+ "log_file": "logs/run_20261206T182753Z.log",
+ "error": null
+}

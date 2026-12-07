@@ -1,0 +1,67 @@
+2026-12-06T20:26:56 | INFO    | pipeline                     | run 20261206T182656Z started (mode=skip-extract, n_proteins=all)
+2026-12-06T20:26:56 | INFO    | pipeline                     | == 2/5 staging
+2026-12-06T20:26:57 | INFO    | src.transform.staging        | stg_cryptobench_pair: removed 296 duplicate rows on ['pair_id']
+2026-12-06T20:26:57 | INFO    | src.transform.staging        | stg_cryptobench_pocket_residue: removed 4758 duplicate rows on ['pair_id', 'selection_token']
+2026-12-06T20:27:18 | INFO    | src.transform.staging        | stg_rcsb_chain: removed 16 duplicate rows on ['pdb_id', 'auth_chain']
+2026-12-06T20:27:18 | INFO    | src.transform.staging        | stg_rcsb_cath_domain: removed 346 duplicate rows on ['pdb_id', 'auth_chain', 'domain_id', 'segment_no']
+2026-12-06T20:27:25 | INFO    | src.transform.staging        | stg_pdbe_conservation: removed 2 duplicate rows on ['pdb_id', 'entity_id', 'seq_index']
+2026-12-06T20:27:30 | INFO    | src.transform.staging        | structures: 1107 files, 1107 from cache (code version 9884ddc8f5b9), 0 parse errors
+2026-12-06T20:27:30 | INFO    | src.transform.staging        | staging stg_cryptobench_pair                 5197 rows
+2026-12-06T20:27:30 | INFO    | src.transform.staging        | staging stg_cryptobench_pocket_residue      86474 rows
+2026-12-06T20:27:30 | INFO    | src.transform.staging        | staging stg_rcsb_entry                       1107 rows
+2026-12-06T20:27:30 | INFO    | src.transform.staging        | staging stg_rcsb_chain                       1281 rows
+2026-12-06T20:27:30 | INFO    | src.transform.staging        | staging stg_rcsb_cath_domain                 1533 rows
+2026-12-06T20:27:31 | INFO    | src.transform.staging        | staging stg_pdbe_conservation              348957 rows
+2026-12-06T20:27:31 | INFO    | src.transform.staging        | staging stg_structure_residue              374438 rows
+2026-12-06T20:27:32 | INFO    | pipeline                     | == 3/5 integrate
+2026-12-06T20:27:32 | INFO    | src.transform.integrate      | integration base: 374438 modelled residues
+2026-12-06T20:27:32 | INFO    | src.transform.integrate      | join J1 residue x rcsb_chain            left=374438  right=1281    out=374438  matched=374438  unmatched=0
+2026-12-06T20:27:33 | INFO    | src.transform.integrate      | join J2 residue x pdbe_conservation     left=374438  right=348957  out=374438  matched=372416  unmatched=2022
+2026-12-06T20:27:33 | INFO    | src.transform.integrate      | join J3 residue x cryptobench_labels    left=374438  right=20201   out=374438  matched=20197   unmatched=354241
+2026-12-06T20:27:33 | INFO    | src.transform.integrate      | join J3b residue x holo_partners_per_chain left=374438  right=1281    out=374438  matched=374438  unmatched=0
+2026-12-06T20:27:34 | INFO    | src.transform.integrate      | join J4 residue x cath_domain (interval) left=374438  right=244679  out=374438  matched=244679  unmatched=129759
+2026-12-06T20:27:34 | INFO    | src.transform.integrate      | rule BR1_cryptic_residues                          20197
+2026-12-06T20:27:34 | INFO    | src.transform.integrate      | rule BR1_labels_total                              20201
+2026-12-06T20:27:34 | INFO    | src.transform.integrate      | rule BR1_labels_unmatched                          4
+2026-12-06T20:27:34 | INFO    | src.transform.integrate      | rule BR1_residues_marked_by_one_partner_only       3140
+2026-12-06T20:27:34 | INFO    | src.transform.integrate      | rule BR2_residues_unassigned_family                129759
+2026-12-06T20:27:34 | INFO    | src.transform.integrate      | rule BR2_residues_in_overlapping_domains           1621
+2026-12-06T20:27:34 | INFO    | src.transform.integrate      | rule BR3_residues_buried                           218165
+2026-12-06T20:27:34 | INFO    | src.transform.integrate      | rule BR4_modified_residues                         496
+2026-12-06T20:27:34 | INFO    | src.transform.integrate      | rule unmodelled_residues_total                     21334
+2026-12-06T20:27:34 | INFO    | src.transform.integrate      | rule pdbe_positions_without_coordinates            -23459
+2026-12-06T20:27:34 | INFO    | src.transform.integrate      | rule target_chains_without_residues                0
+2026-12-06T20:27:34 | INFO    | pipeline                     | == 4/5 data tests
+2026-12-06T20:27:35 | INFO    | src.quality.framework        | test residue_key_not_null                     quarantine pass failed=0/374438
+2026-12-06T20:27:35 | INFO    | src.quality.framework        | test residue_key_unique                       stop       pass failed=0/374438
+2026-12-06T20:27:35 | WARNING | src.quality.framework        | test residue_type_accepted                    quarantine fail failed=4/374438
+2026-12-06T20:27:35 | WARNING | src.quality.framework        | test rel_exposure_in_range                    quarantine fail failed=4/374438
+2026-12-06T20:27:35 | WARNING | src.quality.framework        | test conservation_present_in_range            quarantine fail failed=1976/374438
+2026-12-06T20:27:35 | WARNING | src.quality.framework        | test protein_label_match_rate                 quarantine fail failed=12/374438
+2026-12-06T20:27:35 | WARNING | src.quality.framework        | test protein_has_conservation                 quarantine fail failed=46/374438
+2026-12-06T20:27:35 | INFO    | src.quality.framework        | test label_union_rule                         stop       pass failed=0/374438
+2026-12-06T20:27:35 | INFO    | src.quality.framework        | test label_selection_parseable                quarantine pass failed=0/86474
+2026-12-06T20:27:35 | WARNING | src.quality.framework        | test label_found_in_structure                 quarantine fail failed=4/20201
+2026-12-06T20:27:35 | INFO    | src.quality.framework        | test label_chain_in_apo_chains                warn       pass failed=0/86474
+2026-12-06T20:27:35 | WARNING | src.quality.framework        | test one_family_per_residue                   warn       fail failed=1621/374438
+2026-12-06T20:27:35 | INFO    | src.quality.framework        | test protein_has_cryptic_residue              warn       pass failed=0/1281
+2026-12-06T20:27:35 | INFO    | src.quality.framework        | test experimental_method_known                warn       pass failed=0/1281
+2026-12-06T20:27:35 | INFO    | src.quality.framework        | test target_chain_has_residues                warn       pass failed=0/0
+2026-12-06T20:27:35 | INFO    | src.quality.framework        | test pdbe_index_within_sequence               warn       pass failed=0/348957
+2026-12-06T20:27:35 | INFO    | src.quality.framework        | test residue_row_count_min                    stop       pass failed=0/374438
+2026-12-06T20:27:38 | INFO    | src.quality.framework        | test fact_pk_unique                           stop       pass failed=0/372416
+2026-12-06T20:27:38 | INFO    | src.quality.framework        | test fact_grain_unique                        stop       pass failed=0/372416
+2026-12-06T20:27:38 | INFO    | src.quality.framework        | test fact_measures_not_null                   stop       pass failed=0/372416
+2026-12-06T20:27:38 | INFO    | src.quality.framework        | test fact_protein_fk                          stop       pass failed=0/372416
+2026-12-06T20:27:38 | INFO    | src.quality.framework        | test fact_residue_type_fk                     stop       pass failed=0/372416
+2026-12-06T20:27:38 | INFO    | src.quality.framework        | test fact_family_fk                           stop       pass failed=0/372416
+2026-12-06T20:27:38 | INFO    | src.quality.framework        | test dim_protein_nk_unique                    stop       pass failed=0/1276
+2026-12-06T20:27:38 | INFO    | src.quality.framework        | test rows_reconcile                           stop       pass failed=0/1
+2026-12-06T20:27:38 | INFO    | pipeline                     | == 5/5 load
+2026-12-06T20:27:42 | INFO    | src.load.warehouse           | loaded fact_residue         372416 rows
+2026-12-06T20:27:42 | INFO    | src.load.warehouse           | loaded dim_protein            1276 rows
+2026-12-06T20:27:42 | INFO    | src.load.warehouse           | loaded dim_residue_type         20 rows
+2026-12-06T20:27:42 | INFO    | src.load.warehouse           | loaded dim_family              527 rows
+2026-12-06T20:27:42 | INFO    | pipeline                     | ROWS  entered=374438  loaded=372416  quarantined=2022  (quarantine table: 2046 rows, 6 tests)
+2026-12-06T20:27:42 | INFO    | pipeline                     | fingerprints {"dim_family": "527:15231450660826472315", "dim_protein": "1276:15249171875330048468", "dim_residue_type": "20:3202437392000990159", "fact_residue": "372416:9328748104368283483"}
+2026-12-06T20:27:42 | INFO    | pipeline                     | run 20261206T182656Z success in 46.0s; log: logs/run_20261206T182656Z.log

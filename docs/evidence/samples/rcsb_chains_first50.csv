@@ -1,0 +1,51 @@
+pdb_id,auth_chain,asym_id,entity_id,uniprot_id,n_uniprot_ids,pfam_id,pfam_name,organism,seq_length,polymer_type
+1a4u,B,B,1,P10807,1,PF00106,short chain dehydrogenase (adh_short),Scaptodrosophila lebanonensis,254,Protein
+1a8d,A,A,1,P04958,1,PF07951,"Clostridium neurotoxin, C-terminal receptor binding (Toxin_R_bind_C)",Clostridium tetani,452,Protein
+1ad1,A,A,1,O05701,1,PF00809,Pterin binding enzyme (Pterin_bind),Staphylococcus aureus,266,Protein
+1ak1,A,A,1,P32396,1,PF00762,Ferrochelatase (Ferrochelatase),Bacillus subtilis,310,Protein
+1arl,A,A,1,P00730,1,PF00246,Zinc carboxypeptidase (Peptidase_M14),Bos taurus,307,Protein
+1ayl,A,A,1,P22259,1,PF01293,Phosphoenolpyruvate carboxykinase (PEPCK_ATP),Escherichia coli K-12,541,Protein
+1b0i,A,A,1,P29957,1,PF02806,"Alpha amylase, C-terminal all-beta domain (Alpha-amylase_C)",Pseudoalteromonas haloplanktis,453,Protein
+1bfn,A,A,1,P10538,1,PF01373,Glycosyl hydrolase family 14 (Glyco_hydro_14),Glycine max,495,Protein
+1bhs,A,A,1,P14061,1,PF00106,short chain dehydrogenase (adh_short),Homo sapiens,327,Protein
+1bk2,A,A,1,P07751,1,PF00018,SH3 domain (SH3_1),Gallus gallus,57,Protein
+1byi,A,A,1,P13000,1,PF01656,CobQ/CobB/MinD/ParA nucleotide binding domain (CbiA),Escherichia coli,224,Protein
+1bzj,A,A,1,P18031,1,PF00102,Protein-tyrosine phosphatase (Y_phosphatase),Homo sapiens,297,Protein
+1c3k,A,A,1,Q9ZQY5,1,,,Helianthus tuberosus,147,Protein
+1cuz,A,A,1,P00590,1,PF01083,Cutinase (Cutinase),Fusarium vanettenii,214,Protein
+1cwq,A,A,1,P02945,1,PF01036,Bacteriorhodopsin-like protein (Bac_rhodopsin),Halobacterium salinarum,248,Protein
+1d7k,A,A,1,P11926,1,PF00278,"Pyridoxal-dependent decarboxylase, C-terminal sheet domain (Orn_DAP_Arg_deC)",Homo sapiens,421,Protein
+1d7k,B,B,1,P11926,1,PF00278,"Pyridoxal-dependent decarboxylase, C-terminal sheet domain (Orn_DAP_Arg_deC)",Homo sapiens,421,Protein
+1dc6,A,A,1,P0A9B2,1,PF00044,"Glyceraldehyde 3-phosphate dehydrogenase, NAD binding domain (Gp_dh_N)",Escherichia coli,330,Protein
+1dkl,A,A,1,P07102,1,PF00328,Histidine phosphatase superfamily (branch 2) (His_Phos_2),Escherichia coli,410,Protein
+1dpj,A,A,1,P07267,1,PF00026,Eukaryotic aspartyl protease (Asp),Saccharomyces cerevisiae,329,Protein
+1dq2,A,A,1,P55915,1,PF00139,Legume lectin domain (Lectin_legB),Canavalia ensiformis,237,Protein
+1dqz,A,A,1,P9WQN9,1,PF00756,Putative esterase (Esterase),Mycobacterium tuberculosis,280,Protein
+1dte,A,A,1,O59952,1,PF01764,Lipase (class 3) (Lipase_3),Thermomyces lanuginosus,269,Protein
+1e3g,A,A,1,P10275,1,PF00104,Ligand-binding domain of nuclear hormone receptor (Hormone_recep),Homo sapiens,263,Protein
+1e5l,B,B,1,Q9P4R4,1,PF03435,Saccharopine dehydrogenase NADP binding domain (Sacchrp_dh_NADP),Pyricularia grisea,450,Protein
+1e6k,A,A,1,P0AE67,1,PF00072,Response regulator receiver domain (Response_reg),Escherichia coli,130,Protein
+1ecc,B,B,1,P0AG16,1,PF00156,Phosphoribosyl transferase domain (Pribosyltran),Escherichia coli,504,Protein
+1efh,B,B,1,Q06520,1,PF00685,Sulfotransferase domain (Sulfotransfer_1),Homo sapiens,292,Protein
+1esw,A,A,1,O87172,1,PF02446,4-alpha-glucanotransferase (Glyco_hydro_77),Thermus aquaticus,500,Protein
+1evy,A,A,1,P90551,1,PF01210,NAD-dependent glycerol-3-phosphate dehydrogenase N-terminus (NAD_Gly3P_dh_N),Leishmania mexicana,366,Protein
+1ezl,C,C,1,P00282,1,PF00127,"Copper binding proteins, plastocyanin/azurin family (Copper-bind)",Pseudomonas aeruginosa,128,Protein
+1f47,B,A,1,P77173,1,PF04354,"ZipA, C-terminal FtsZ-binding domain (ZipA_C)",Escherichia coli,144,Protein
+1f8a,B,A,1,Q13526,1,PF00639,PPIC-type PPIASE domain (Rotamase),Homo sapiens,167,Protein
+1fd4,G,G,1,O15263,1,PF00711,Beta defensin (Defensin_beta),,41,Protein
+1fd4,H,H,1,O15263,1,PF00711,Beta defensin (Defensin_beta),,41,Protein
+1fd9,A,A,1,Q5ZXE0,1,PF00254,FKBP-type peptidyl-prolyl cis-trans isomerase (FKBP_C),Legionella pneumophila,213,Protein
+1fdp,A,A,1,P00746,1,PF00089,Trypsin (Trypsin),Homo sapiens,235,Protein
+1fe6,A,A,1,Q54436,1,,,Staphylothermus marinus,52,Protein
+1fe6,D,D,1,Q54436,1,,,Staphylothermus marinus,52,Protein
+1ffh,A,A,1,O07347,1,PF00448,"SRP54-type protein, GTPase domain (SRP54)",Thermus aquaticus,294,Protein
+1fl1,B,B,1,Q2HRB6,1,,,Human gammaherpesvirus 8,230,Protein
+1fvr,A,A,1,Q02763,1,PF07714,Protein tyrosine and serine/threonine kinase (PK_Tyr_Ser-Thr),Homo sapiens,327,Protein
+1fwk,C,C,1,Q58504,1,PF00288,GHMP kinases N terminal domain (GHMP_kinases_N),Methanocaldococcus jannaschii,296,Protein
+1g0s,A,A,1,Q93K97,1,PF00293,NUDIX domain (NUDIX),Escherichia coli,209,Protein
+1g0s,B,B,1,Q93K97,1,PF00293,NUDIX domain (NUDIX),Escherichia coli,209,Protein
+1g1m,A,A,1,P00459,1,PF00142,"4Fe-4S iron sulfur cluster binding proteins, NifH/frxC family (Fer4_NifH)",Azotobacter vinelandii,289,Protein
+1g1m,B,B,1,P00459,1,PF00142,"4Fe-4S iron sulfur cluster binding proteins, NifH/frxC family (Fer4_NifH)",Azotobacter vinelandii,289,Protein
+1g1o,A,A,1,P02766,1,PF00576,HIUase/Transthyretin family (Transthyretin),Homo sapiens,127,Protein
+1g1o,D,D,1,P02766,1,PF00576,HIUase/Transthyretin family (Transthyretin),Homo sapiens,127,Protein
+1g24,C,C,1,P15879,1,PF03496,ADP-ribosyltransferase exoenzyme (ADPrib_exo_Tox),Clostridium botulinum,211,Protein

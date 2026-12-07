@@ -1,0 +1,314 @@
+\documentclass[10pt,a4paper]{article}
+% Compile with pdfLaTeX (Overleaf). For Overleaf, upload dist/overleaf_project.zip (scripts/make_overleaf_zip.py).
+% In the repository the images are in ../figures and ../diagrams (see \graphicspath).
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,top=18mm,bottom=18mm,left=18mm,right=18mm]{geometry}
+\usepackage{booktabs,tabularx,array,enumitem,xcolor,graphicx,float,caption}
+\usepackage{fvextra}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{../figures/}{../diagrams/}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlist{nosep,leftmargin=14pt,topsep=2pt}
+\renewcommand{\arraystretch}{1.12}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\captionsetup{font=small,labelfont=bf}
+
+% ---------------------------------------------------------------- numbers of the final run
+\input{numbers.tex}
+
+\begin{document}
+\begin{center}
+  {\LARGE A Residue-Level Data Pipeline for Cryptic Binding Sites}\\[4pt]
+  {\large DSC 620 Data Engineering -- Final report}\\[4pt]
+  Peter Saba \quad$\cdot$\quad Student ID 202208006 \quad$\cdot$\quad December 2026\\[2pt]
+  \small Repository: \code{cryptic\_site\_pipeline/} (tag \code{v1.0}) \quad$\cdot$\quad final run \code{\runID}
+\end{center}
+
+% =====================================================================
+\section{Question and users}
+A \emph{cryptic binding site} is a pocket that is closed in the ligand-free (apo) structure of a
+protein and opens only when a ligand binds. Such sites make ``undruggable'' proteins druggable,
+but they are invisible in the structure a chemist starts from. The pipeline answers:
+
+\begin{quote}\itshape
+Which residue properties (solvent exposure, conservation, residue type) distinguish
+cryptic-site residues from the others, and does it vary by protein family?
+\end{quote}
+
+\textbf{Users.} A structural biologist or medicinal chemist deciding which apo structures are
+worth screening for hidden pockets, and which residues to look at first.
+\textbf{Answer form.} Numbers and charts: medians of relative exposure and conservation for
+cryptic vs.\ other residues, the enrichment ratio of each residue type, and these differences per
+CATH superfamily, each shown with its number of proteins.
+
+\textbf{Short answer} (details in Section~\ref{sec:results}). \shortAnswer
+
+% =====================================================================
+\section{Sources}
+\begin{table}[H]\small
+\begin{tabularx}{\textwidth}{@{}p{0.2\textwidth}p{0.13\textwidth}Lp{0.11\textwidth}p{0.1\textwidth}p{0.1\textwidth}@{}}
+\toprule
+\textbf{Source} & \textbf{Type / access} & \textbf{What it gives, volume (final run)} & \textbf{Key} & \textbf{Updates} & \textbf{Terms}\\
+\midrule
+CryptoBench \url{https://osf.io/pz4a9/} & file (JSON), download &
+  apo/holo pairs and the apo residues lining each pocket; 1 file, \cbPairs{} pairs for 1{,}107 apo structures & none & static (2024) & MIT\\
+RCSB PDB \url{https://data.rcsb.org}, \url{https://files.rcsb.org} & REST API (JSON) + files &
+  entry (method, resolution), entity (sequence, UniProt, Pfam), chain instance (CATH domains with residue ranges);
+  \rcsbFiles{} JSON documents + \mmcifFiles{} mmCIF files (\mmcifAtoms{} atom records) & none & weekly & CC0 1.0\\
+PDBe API \url{https://www.ebi.ac.uk/pdbe/api/v2/} & REST API (JSON) &
+  conservation score per position of the entity sequence; \pdbeFiles{} documents, \pdbeRecords{} scores
+  (\pdbeNotFound{} entities without data: HTTP 404) & none & weekly & EMBL-EBI terms\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{What profiling revealed} (\code{docs/evidence/profiling.md}, regenerated on every run):
+\begin{itemize}
+  \item \textbf{CryptoBench.} Residues are written \code{CHAIN\_NUMBER[ICODE]} in \emph{author}
+    numbering, with insertion codes (\code{B\_60A}) and pockets spanning chains (\code{"A-B"}).
+    One apo chain has up to dozens of holo partners whose pockets overlap but differ
+    (1a4u B: 13 partners, 6 to 37 residues), hence the label rule BR1.
+  \item \textbf{RCSB.} CATH classifies \emph{domains}: \nMultiDomain{} of the \nProteins{} loaded chains carry
+    several domains. Some CATH features have an empty \code{CATH\_NAME}; the name is taken from the
+    instance annotations. RCSB lists \nCathDup{} duplicate domain segments, removed in staging.
+    CryptoBench's author chain ids are not always the RCSB label ids, so the extractor resolves them.
+  \item \textbf{PDBe.} Scores are integers 0--9 indexed by the entity sequence position
+    (\emph{label} numbering). Its \code{length} field counts \emph{scored positions}, not the sequence
+    length: 1a8d is scored from position 19 to 450, so a first test that used \code{length} as the
+    upper bound was wrong and now uses the RCSB sequence length.
+  \item \textbf{mmCIF.} Residues that were not modelled are absent (\unmodelled{} sequence positions
+    in total), and selenomethionine and other modified residues appear under their own names.
+\end{itemize}
+
+% =====================================================================
+\section{Architecture}
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{architecture.png}
+\caption{From the sources to the dashboard: raw layer (untouched files + manifest), staging layer
+(Parquet), warehouse (DuckDB star schema + audit schema), and the Dash application. One command,
+\code{python run\_pipeline.py}, runs every step and writes a log.}
+\end{figure}
+
+The code follows the layers: \code{src/extract/} (one module per source), \code{src/transform/}
+(staging, exposure calculation, joins and rules, profiling), \code{src/quality/} (tests and
+quarantine), \code{src/load/} (model, \code{schema.sql}, loader), \code{dashboard/app.py}.
+
+% =====================================================================
+\section{Extraction}
+\begin{itemize}
+  \item \textbf{CryptoBench} (\code{src/extract/cryptobench.py}): one download of
+    \code{dataset.json}. The apo structures are sorted by PDB id, so \code{--n-proteins N}
+    always selects the same subset (0 = all 1{,}107).
+  \item \textbf{RCSB} (\code{rcsb.py}): for each apo entry, \code{entry/\{PDB\}}, every
+    \code{polymer\_entity}, the chain instances, and the coordinate file \code{\{pdb\}.cif.gz}.
+    CryptoBench names a chain by its author id while the instance endpoint wants the label id; the
+    extractor tries the equal id first and otherwise walks the entity's label ids until the instance's
+    \code{auth\_asym\_id} matches, so no chain is guessed.
+  \item \textbf{PDBe} (\code{pdbe.py}): one call per (PDB id, entity id) found by RCSB.
+\end{itemize}
+\textbf{Raw layer and manifest.} Every response is saved untouched under \code{data/raw/<source>/},
+written to a temporary file and renamed (a crash never leaves half a file). The path depends only on
+the record (e.g.\ \code{rcsb\_api/entry/1A4U.json}), so a re-run overwrites instead of duplicating.
+\code{data/raw/manifest.json} lists, for every request, the source, URL, time, HTTP status, attempts,
+number of records, size and SHA-256; later steps read only files listed there.
+\textbf{Failures, limits and politeness} (\code{src/common/http.py}): one shared client sends an
+honest User-Agent (project name, purpose, optional contact from \code{.env}); a per-host rate limiter
+shared by all threads caps requests (RCSB 8/s, PDBe 5/s, OSF 1/s) with \maxWorkers{} workers; 429, 5xx
+and network errors are retried up to 5 times with exponential back-off and jitter, honouring
+\code{Retry-After}; a 404 is a definitive answer, recorded in the manifest and never retried. None of
+these endpoints is paginated (each is a keyed lookup), so the extractor iterates over ids. No source
+needs a key; \code{.env} only holds optional settings and is git-ignored.
+\textbf{Final run:} \httpRequests{} requests, \httpRetries{} retries, \httpFailures{} failures,
+\rawMB{} MB of raw data.
+
+% =====================================================================
+\section{Transformation and data quality}
+\textbf{Staging} (\code{src/transform/staging.py}): seven Parquet tables, one per source table:
+\code{stg\_cryptobench\_pair}, \code{stg\_cryptobench\_pocket\_residue}, \code{stg\_rcsb\_entry},
+\code{stg\_rcsb\_chain}, \code{stg\_rcsb\_cath\_domain}, \code{stg\_pdbe\_conservation},
+\code{stg\_structure\_residue}. Each builder renames to snake\_case, casts types, standardises values
+(lower-case PDB ids, upper-case codes), turns placeholders (\code{"", "?", ".", "-", "NA"}) into nulls,
+removes duplicates on the natural key (counted), and flags unparseable rows with a \code{dq\_issue}
+instead of dropping them. \code{stg\_structure\_residue} reads the mmCIF with gemmi and keeps, for each
+residue, \emph{both} numberings: author (\code{auth\_seq\_id}, insertion code; used by CryptoBench) and
+sequence (\code{label\_seq\_id}; used by PDBe and the CATH ranges). This is what joins the sources
+without positional guesswork.
+
+\textbf{Solvent exposure} (\code{src/transform/sasa.py}, rule BR3): Shrake--Rupley, Bondi radii,
+probe 1.4\,\AA, 100 points per atom, over all amino-acid residues of the CryptoBench chains of the
+entry (waters, ions, ligands and hydrogens removed); relative exposure = SASA / maximum SASA of the
+residue type from Tien et al.\ (2013); \emph{buried} if $<0.25$. Unit tests check it against an isolated
+atom, two touching atoms (analytic spherical cap, within 3\,\%) and a fully buried atom.
+
+\textbf{Joins} (\code{integrate.py}). The base is one row per modelled residue; every join is a LEFT
+join against a side that is unique on the key, and the code fails if the row count changes:
+\begin{table}[H]\small\centering
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Join} & \textbf{rows before} & \textbf{right side} & \textbf{rows after} & \textbf{matched}\\
+\midrule
+\joinRows
+\bottomrule
+\end{tabular}
+\end{table}
+\textbf{Business rules} (\code{docs/business\_rules.md}): \textbf{BR1} a residue is cryptic if
+\emph{at least one} holo partner marks it (union); the number of partners marking it is kept, so a
+stricter rule can be queried later. \textbf{BR2} each residue takes the CATH superfamily of the domain
+whose range contains its \code{label\_seq\_id}; no domain $\rightarrow$ \code{UNASSIGNED}; overlapping
+domains $\rightarrow$ lowest domain id (\nOverlap{} residues). \textbf{BR3} exposure, above.
+\textbf{BR4} modified residues take their parent type (MSE $\rightarrow$ MET; \nModified{} residues).
+\textbf{BR5} a protein is quarantined as a whole if $<80\,\%$ of its labels match the structure or PDBe
+has no conservation for it. \textbf{BR6} a family is compared only if it has $\geq 5$ proteins.
+\textbf{BR7} enrichment = share among cryptic / share among others.
+
+\textbf{Data tests} (\code{src/quality/}, catalogue in \code{docs/data\_tests.md}): 25 tests run on
+every run, each with a severity. \emph{Stage A} (17 tests, on the integrated tables) covers not-null
+and unique residue keys, accepted residue types, exposure in $[0, 1.5]$, conservation present and in
+$[0, 9]$, the two protein gates, the union rule, label parsing, labels found in the structure
+(relationship), one family per residue, known methods and a minimum row count. \emph{Stage B} (8 tests,
+on the star schema before loading, all \emph{stop}) checks primary keys, the grain, not-null measures,
+the three foreign keys and that \emph{entered = loaded + quarantined}. Rows failing a
+\emph{quarantine} test go to \code{audit.quarantine} with the test name, the reason and the record;
+\emph{warn} results are logged; a failed \emph{stop} test aborts the run before loading.
+
+\begin{table}[H]\small\centering
+\begin{tabular}{@{}llr@{}}
+\toprule
+\textbf{Quarantine test} & \textbf{table} & \textbf{rows set aside}\\
+\midrule
+\quarantineRows
+\bottomrule
+\end{tabular}
+\caption{Rows set aside by the final run. Residues entered: \nEntered; loaded: \nLoaded;
+quarantined: \nQuarantined{} (\nEntered{} $=$ \nLoaded{} $+$ \nQuarantined). A residue failing two
+tests is counted once in the reconciliation and once per test in this table.}
+\end{table}
+
+\textbf{A problem the tests caught.} The first full run (log kept in
+\code{docs/evidence/log\_first\_full\_run\_STOPPED\_20261206T174043Z.log}) was \emph{stopped} by the
+stop-severity test \code{label\_union\_rule}: 42 residues were marked by more holo partners than their
+chain had. The cause was my first natural key for a CryptoBench pair (apo, holo, ligand, ligand chain,
+ligand index), which ignored the chains: the same holo ligand mapped onto two apo chains of a dimer is
+two records, so 80 legitimate pairs were merged as ``duplicates'' and their chains lost. Profiling the
+376 repeated keys showed 256 exact duplicates, 80 pairs on different apo chains and 40 pairs differing
+only in the \code{is\_main\_holo\_structure} flag. The key now includes the apo and holo chains, a flag
+conflict keeps \code{true}, and a regression unit test covers it; the warehouse kept its previous version
+the whole time. A second, smaller case: PDBe's \code{length} field (scored positions, not sequence
+length) made a range test wrong, see Section~2.
+
+% =====================================================================
+\section{Data model}
+\begin{figure}[H]\centering
+\includegraphics[width=0.86\textwidth]{star_schema.png}
+\caption{Star schema in DuckDB (\code{src/load/schema.sql}), with primary, unique and foreign keys.}
+\end{figure}
+\textbf{Grain of \code{fact\_residue}: one modelled amino-acid residue of an apo chain annotated in
+CryptoBench} (\nLoaded{} rows). The question compares residues, so the residue is the natural grain:
+every measure (exposure, conservation, label) is a property of one residue, and every chart is an
+aggregation of these rows. Dimensions: \code{dim\_protein} (\nProteins{} apo chains: entry, UniProt,
+method, resolution, numbers of observed/unmodelled residues and holo partners),
+\code{dim\_residue\_type} (20 rows: polarity, charge, size, aromaticity, hydropathy, maximum SASA) and
+\code{dim\_family} (\nFamilies{} CATH superfamilies plus \code{UNASSIGNED}, with class, architecture and
+topology). The family is a dimension of the \emph{residue}, not of the protein, because of BR2.
+\textbf{Idempotent loading:} surrogate keys are assigned by sorting on the natural keys, and the four
+tables are dropped, re-created and filled inside one transaction; on any error the previous version
+stays. The audit schema (\code{quarantine}, \code{test\_results}, \code{row\_counts},
+\code{join\_checks}, \code{run\_log}) is written on every run.
+
+% =====================================================================
+\section{Results}\label{sec:results}
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{dashboard_top.png}
+\caption{Top of the Dash application (\code{dashboard/app.py}): filters (CATH class, superfamilies,
+minimum proteins per family), KPI tiles and the two distributions. Below them on the page: the
+residue-type enrichment, the per-family comparison (switchable between exposure and conservation), the
+per-family table and the quarantine summary (full page: \code{docs/figures/dashboard.png}). Two
+callbacks update all views.}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.49\textwidth]{exposure.png}\hfill
+\includegraphics[width=0.49\textwidth]{conservation.png}
+\caption{\distCaption}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.5\textwidth]{enrichment.png}
+\caption{Residue-type enrichment (log$_2$ of the share among cryptic residues over the share among the
+others). \enrichText}
+\label{fig:enrichment}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.8\textwidth]{families_summary.png}
+\caption{One point per CATH superfamily with at least 5 proteins (\nFamMin{} of \nFamilies{}
+superfamilies): difference cryptic $-$ other of the median exposure ($x$) and of the mean conservation
+($y$; means because the score is a small integer, BR6). Almost all points lie above 0 (conservation),
+but they spread on both sides of 0 in $x$ (exposure). The ranked list with names and $n$ is
+\code{docs/figures/families.png} and the dashboard's per-family chart and table.}
+\label{fig:families}
+\end{figure}
+
+\textbf{Answer.} \answerText
+
+% =====================================================================
+\section{Running and reliability}
+\begin{Verbatim}[fontsize=\small,frame=single]
+pip install -r requirements.txt
+python run_pipeline.py                  # extract -> stage -> integrate -> test -> load
+python run_pipeline.py --skip-extract   # re-run from the raw layer
+python dashboard/app.py                 # http://127.0.0.1:8050
+pytest -q                               # unit tests
+\end{Verbatim}
+Each run writes \code{logs/run\_<run\_id>.log} (one line per step: files and records per source, rows
+per staging table, every join's counts, every rule count, every test with its severity and failures,
+rows loaded per table, the final \emph{entered/loaded/quarantined} line and the table fingerprints) and
+one row in \code{audit.run\_log}. Exit code 0 = success, 1 = a stop test failed (nothing loaded),
+2 = other error.
+
+\textbf{Proof that a re-run changes nothing.} A fingerprint of each star table (row count and an
+order-independent hash of every row) is stored in \code{audit.run\_log};
+\code{scripts/check\_idempotency.py} compares the two latest successful runs: a re-run from the raw
+layer and a complete run that downloaded every source again (\nEntered{} residues in both):
+\begin{table}[H]\small\centering
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{table} & \textbf{run \idemRunA} & \textbf{run \idemRunB}\\
+\midrule
+\idemRows
+\bottomrule
+\end{tabular}
+\end{table}
+A unit test also loads the same input twice and compares fingerprints, and another checks that a
+load violating a foreign key is rolled back and leaves the previous tables intact. Continuous
+integration (\code{.github/workflows/ci.yml}, bonus extension) runs the unit tests, a 10-protein
+end-to-end run and the idempotency check on every push. \textbf{Unit tests}: \nUnitTests{} pytest tests on the
+SASA, parsing and cleaning, the business rules, join safety, the test framework, the HTTP client
+(retries, back-off, \code{Retry-After}, 404, rate limit) and the loader.
+
+% =====================================================================
+\section{Limitations and next steps}
+\begin{itemize}
+  \item \textbf{Label rule.} The union (BR1) counts a residue marked by 1 of 13 partners as cryptic;
+    \code{label\_support} allows a majority rule, but the dashboard does not offer it yet.
+  \item \textbf{Exposure context.} SASA is computed on the CryptoBench chains only, not the
+    biological assembly, so interface residues look more exposed than in the complex.
+  \item \textbf{Families.} Only \nFamMin{} superfamilies reach 5 proteins; \pctUnassigned\,\% of the residues are
+    \code{UNASSIGNED} (no CATH domain). ECOD or Pfam could serve as a fallback classification.
+  \item \textbf{Extraction} is full on every run (about \fullRunMin{} minutes for 1{,}107 entries); an
+    incremental extraction keyed on the RCSB revision date would make daily runs cheap.
+  \item \textbf{Statistics} are descriptive; residues of one protein are not independent, so a
+    per-protein analysis (or a mixed model) would give honest uncertainty.
+\end{itemize}
+
+% =====================================================================
+\section{AI assistant disclosure}
+I used Claude Code (Anthropic) as a coding assistant. \aiText
+
+\end{document}

@@ -1,0 +1,95 @@
+2026-12-06T19:40:43 | INFO    | pipeline                     | run 20261206T174043Z started (mode=full, n_proteins=all)
+2026-12-06T19:40:43 | INFO    | pipeline                     | == 1/5 extract
+2026-12-06T19:40:43 | INFO    | src.extract.run              | extract cryptobench: https://osf.io/download/ta2ju/
+2026-12-06T19:42:27 | INFO    | src.extract.run              | extract rcsb + pdbe for 1107 apo structures (6 workers)
+2026-12-06T19:42:59 | INFO    | src.extract.run              |   50 / 1107 structures extracted
+2026-12-06T19:43:30 | INFO    | src.extract.run              |   100 / 1107 structures extracted
+2026-12-06T19:43:58 | INFO    | src.extract.run              |   150 / 1107 structures extracted
+2026-12-06T19:44:26 | INFO    | src.extract.run              |   200 / 1107 structures extracted
+2026-12-06T19:45:01 | INFO    | src.extract.run              |   250 / 1107 structures extracted
+2026-12-06T19:45:40 | INFO    | src.extract.run              |   300 / 1107 structures extracted
+2026-12-06T19:46:13 | INFO    | src.extract.run              |   350 / 1107 structures extracted
+2026-12-06T19:46:42 | INFO    | src.extract.run              |   400 / 1107 structures extracted
+2026-12-06T19:47:20 | INFO    | src.extract.run              |   450 / 1107 structures extracted
+2026-12-06T19:48:05 | INFO    | src.extract.run              |   500 / 1107 structures extracted
+2026-12-06T19:48:12 | INFO    | src.extract.base             | pdbe_api 4fl8_2: not found (404)
+2026-12-06T19:48:13 | INFO    | src.extract.base             | pdbe_api 4fl8_3: not found (404)
+2026-12-06T19:48:54 | INFO    | src.extract.run              |   550 / 1107 structures extracted
+2026-12-06T19:49:45 | INFO    | src.extract.run              |   600 / 1107 structures extracted
+2026-12-06T19:50:28 | INFO    | src.extract.base             | pdbe_api 4z0y_2: not found (404)
+2026-12-06T19:50:42 | INFO    | src.extract.run              |   650 / 1107 structures extracted
+2026-12-06T19:51:23 | INFO    | src.extract.run              |   700 / 1107 structures extracted
+2026-12-06T19:51:33 | INFO    | src.extract.base             | pdbe_api 5lgr_2: not found (404)
+2026-12-06T19:51:54 | INFO    | src.extract.run              |   750 / 1107 structures extracted
+2026-12-06T19:52:33 | INFO    | src.extract.run              |   800 / 1107 structures extracted
+2026-12-06T19:53:14 | INFO    | src.extract.run              |   850 / 1107 structures extracted
+2026-12-06T19:54:00 | INFO    | src.extract.run              |   900 / 1107 structures extracted
+2026-12-06T19:54:36 | INFO    | src.extract.run              |   950 / 1107 structures extracted
+2026-12-06T19:55:52 | INFO    | src.extract.run              |   1000 / 1107 structures extracted
+2026-12-06T19:57:35 | INFO    | src.extract.run              |   1050 / 1107 structures extracted
+2026-12-06T19:58:59 | INFO    | src.extract.run              |   1100 / 1107 structures extracted
+2026-12-06T19:59:10 | INFO    | src.extract.run              |   1107 / 1107 structures extracted
+2026-12-06T19:59:11 | INFO    | src.extract.run              | raw cryptobench  files=1     records=5493     not_found=0   failed=0   bytes=8386019
+2026-12-06T19:59:11 | INFO    | src.extract.run              | raw pdbe_api     files=1120  records=348959   not_found=4   failed=0   bytes=44469322
+2026-12-06T19:59:11 | INFO    | src.extract.run              | raw rcsb_api     files=3924  records=3924     not_found=0   failed=0   bytes=109581421
+2026-12-06T19:59:11 | INFO    | src.extract.run              | raw rcsb_mmcif   files=1107  records=8356358  not_found=0   failed=0   bytes=293854885
+2026-12-06T19:59:11 | INFO    | src.extract.run              | http: {'requests': 6156, 'retries': 0, 'failures': 0}
+2026-12-06T19:59:11 | INFO    | pipeline                     | == 2/5 staging
+2026-12-06T19:59:12 | INFO    | src.transform.staging        | stg_cryptobench_pair: removed 376 duplicate rows on ['pair_id']
+2026-12-06T19:59:12 | INFO    | src.transform.staging        | stg_cryptobench_pocket_residue: removed 4758 duplicate rows on ['pair_id', 'selection_token']
+2026-12-06T19:59:33 | INFO    | src.transform.staging        | stg_rcsb_chain: removed 16 duplicate rows on ['pdb_id', 'auth_chain']
+2026-12-06T19:59:33 | INFO    | src.transform.staging        | stg_rcsb_cath_domain: removed 346 duplicate rows on ['pdb_id', 'auth_chain', 'domain_id', 'segment_no']
+2026-12-06T19:59:40 | INFO    | src.transform.staging        | stg_pdbe_conservation: removed 2 duplicate rows on ['pdb_id', 'entity_id', 'seq_index']
+2026-12-06T20:10:33 | INFO    | src.transform.staging        | staging stg_cryptobench_pair                 5117 rows
+2026-12-06T20:10:33 | INFO    | src.transform.staging        | staging stg_cryptobench_pocket_residue      86474 rows
+2026-12-06T20:10:33 | INFO    | src.transform.staging        | staging stg_rcsb_entry                       1107 rows
+2026-12-06T20:10:33 | INFO    | src.transform.staging        | staging stg_rcsb_chain                       1281 rows
+2026-12-06T20:10:33 | INFO    | src.transform.staging        | staging stg_rcsb_cath_domain                 1533 rows
+2026-12-06T20:10:33 | INFO    | src.transform.staging        | staging stg_pdbe_conservation              348957 rows
+2026-12-06T20:10:34 | INFO    | src.transform.staging        | staging stg_structure_residue              374438 rows
+2026-12-06T20:10:35 | INFO    | pipeline                     | == 3/5 integrate
+2026-12-06T20:10:35 | INFO    | src.transform.integrate      | integration base: 374438 modelled residues
+2026-12-06T20:10:35 | INFO    | src.transform.integrate      | join J1 residue x rcsb_chain            left=374438  right=1281    out=374438  matched=374438  unmatched=0
+2026-12-06T20:10:36 | INFO    | src.transform.integrate      | join J2 residue x pdbe_conservation     left=374438  right=348957  out=374438  matched=372416  unmatched=2022
+2026-12-06T20:10:36 | INFO    | src.transform.integrate      | join J3 residue x cryptobench_labels    left=374438  right=20201   out=374438  matched=20197   unmatched=354241
+2026-12-06T20:10:37 | INFO    | src.transform.integrate      | join J3b residue x holo_partners_per_chain left=374438  right=1281    out=374438  matched=374438  unmatched=0
+2026-12-06T20:10:38 | INFO    | src.transform.integrate      | join J4 residue x cath_domain (interval) left=374438  right=244679  out=374438  matched=244679  unmatched=129759
+2026-12-06T20:10:38 | INFO    | src.transform.integrate      | rule BR1_cryptic_residues                          20197
+2026-12-06T20:10:38 | INFO    | src.transform.integrate      | rule BR1_labels_total                              20201
+2026-12-06T20:10:38 | INFO    | src.transform.integrate      | rule BR1_labels_unmatched                          4
+2026-12-06T20:10:38 | INFO    | src.transform.integrate      | rule BR1_residues_marked_by_one_partner_only       3123
+2026-12-06T20:10:38 | INFO    | src.transform.integrate      | rule BR2_residues_unassigned_family                129759
+2026-12-06T20:10:38 | INFO    | src.transform.integrate      | rule BR2_residues_in_overlapping_domains           1621
+2026-12-06T20:10:38 | INFO    | src.transform.integrate      | rule BR3_residues_buried                           218165
+2026-12-06T20:10:38 | INFO    | src.transform.integrate      | rule BR4_modified_residues                         496
+2026-12-06T20:10:38 | INFO    | src.transform.integrate      | rule unmodelled_residues_total                     21334
+2026-12-06T20:10:38 | INFO    | src.transform.integrate      | rule pdbe_positions_without_coordinates            -23459
+2026-12-06T20:10:38 | INFO    | src.transform.integrate      | rule target_chains_without_residues                0
+2026-12-06T20:10:38 | INFO    | pipeline                     | == 4/5 data tests
+2026-12-06T20:10:38 | INFO    | src.quality.framework        | test residue_key_not_null                     quarantine pass failed=0/374438
+2026-12-06T20:10:38 | INFO    | src.quality.framework        | test residue_key_unique                       stop       pass failed=0/374438
+2026-12-06T20:10:38 | WARNING | src.quality.framework        | test residue_type_accepted                    quarantine fail failed=4/374438
+2026-12-06T20:10:38 | WARNING | src.quality.framework        | test rel_exposure_in_range                    quarantine fail failed=4/374438
+2026-12-06T20:10:38 | WARNING | src.quality.framework        | test conservation_present_in_range            quarantine fail failed=1976/374438
+2026-12-06T20:10:39 | WARNING | src.quality.framework        | test protein_label_match_rate                 quarantine fail failed=12/374438
+2026-12-06T20:10:39 | WARNING | src.quality.framework        | test protein_has_conservation                 quarantine fail failed=46/374438
+2026-12-06T20:10:39 | ERROR   | src.quality.framework        | test label_union_rule                         stop       fail failed=42/374438
+2026-12-06T20:10:39 | INFO    | src.quality.framework        | test label_selection_parseable                quarantine pass failed=0/86474
+2026-12-06T20:10:39 | WARNING | src.quality.framework        | test label_found_in_structure                 quarantine fail failed=4/20201
+2026-12-06T20:10:39 | WARNING | src.quality.framework        | test label_chain_in_apo_chains                warn       fail failed=806/86474
+2026-12-06T20:10:39 | WARNING | src.quality.framework        | test one_family_per_residue                   warn       fail failed=1621/374438
+2026-12-06T20:10:39 | INFO    | src.quality.framework        | test protein_has_cryptic_residue              warn       pass failed=0/1281
+2026-12-06T20:10:39 | INFO    | src.quality.framework        | test experimental_method_known                warn       pass failed=0/1281
+2026-12-06T20:10:39 | INFO    | src.quality.framework        | test target_chain_has_residues                warn       pass failed=0/0
+2026-12-06T20:10:39 | INFO    | src.quality.framework        | test pdbe_index_within_sequence               warn       pass failed=0/348957
+2026-12-06T20:10:39 | INFO    | src.quality.framework        | test residue_row_count_min                    stop       pass failed=0/374438
+2026-12-06T20:10:43 | INFO    | src.quality.framework        | test fact_pk_unique                           stop       pass failed=0/372416
+2026-12-06T20:10:43 | INFO    | src.quality.framework        | test fact_grain_unique                        stop       pass failed=0/372416
+2026-12-06T20:10:43 | INFO    | src.quality.framework        | test fact_measures_not_null                   stop       pass failed=0/372416
+2026-12-06T20:10:43 | INFO    | src.quality.framework        | test fact_protein_fk                          stop       pass failed=0/372416
+2026-12-06T20:10:43 | INFO    | src.quality.framework        | test fact_residue_type_fk                     stop       pass failed=0/372416
+2026-12-06T20:10:43 | INFO    | src.quality.framework        | test fact_family_fk                           stop       pass failed=0/372416
+2026-12-06T20:10:43 | INFO    | src.quality.framework        | test dim_protein_nk_unique                    stop       pass failed=0/1276
+2026-12-06T20:10:43 | INFO    | src.quality.framework        | test rows_reconcile                           stop       pass failed=0/1
+2026-12-06T20:10:43 | ERROR   | pipeline                     | STOPPED: stop-severity tests failed: label_union_rule (42 rows); the warehouse keeps its previous version
+2026-12-06T20:10:44 | INFO    | pipeline                     | run 20261206T174043Z stopped in 1800.1s; log: logs/run_20261206T174043Z.log

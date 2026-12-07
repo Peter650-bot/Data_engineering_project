@@ -1,0 +1,36 @@
+# Continuous integration (course extension): on every push and pull request,
+# run the unit tests, then a small end-to-end run of the real pipeline
+# (10 apo structures, live sources) and check that a re-run changes nothing.
+name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Unit tests
+        run: pytest -q
+      - name: End-to-end run (10 proteins)
+        run: python run_pipeline.py --n-proteins 10
+      - name: Re-run from the raw layer and compare fingerprints
+        run: |
+          python run_pipeline.py --skip-extract
+          python scripts/check_idempotency.py
+      - name: Keep the run logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pipeline-logs
+          path: logs/
