@@ -25,3 +25,5 @@ Thumbs.db
 !docs/evidence/*.log
 # build output (scripts/make_overleaf_zip.py)
 dist/
+# node packages for the presentation builder (docs/slides/package.json)
+node_modules/

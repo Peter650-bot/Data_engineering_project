@@ -1,0 +1,7 @@
+{
+  "name": "cryptic-sites-slides",
+  "private": true,
+  "description": "Builds the presentation (cryptic_sites_presentation.pptx) from the pipeline's results",
+  "scripts": { "build": "node make_slides.js" },
+  "dependencies": { "pptxgenjs": "^3.12.0" }
+}

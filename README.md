@@ -60,22 +60,31 @@ pytest -q                                # unit tests
 python scripts/make_figures.py           # report figures from the warehouse
 python scripts/make_diagrams.py          # architecture and schema diagrams
 python scripts/make_test_catalogue.py    # docs/data_tests.md from the test suite
-python scripts/make_report_numbers.py    # docs/report/numbers.tex: every number in report and slides
+python scripts/make_report_numbers.py    # docs/report/numbers.tex: every number in the report
 scripts/screenshot_dashboard.sh python google-chrome   # docs/figures/dashboard*.png (needs Chrome)
 ```
 
-### Report and slides
+### Report and presentation
 
-`docs/report/report.tex` and `docs/slides/slides.tex` take every number from the
-generated `docs/report/numbers.tex`, so they always match the last run. To compile
-them, build one Overleaf project and upload it (Overleaf > New Project > Upload Project):
+`docs/report/report.tex` takes every number from the generated
+`docs/report/numbers.tex`, so it always matches the last run. To compile it,
+build an Overleaf project and upload it (Overleaf > New Project > Upload Project):
 
 ```bash
 python scripts/make_report_numbers.py    # numbers from the last run
 python scripts/make_overleaf_zip.py      # -> dist/overleaf_project.zip (flat layout, paths rewritten)
 ```
 
-In Overleaf use pdfLaTeX and pick `report.tex` or `slides.tex` as the main document.
+In Overleaf use pdfLaTeX with `report.tex` as the main document.
+
+The presentation is a PowerPoint deck, `docs/slides/cryptic_sites_presentation.pptx`
+(with a PDF export beside it), built from the same results with native charts and
+speaker notes. To rebuild it after a run (needs Node.js):
+
+```bash
+python scripts/make_figures.py           # results.json, including the chart data
+cd docs/slides && npm install && node make_slides.js
+```
 
 `run_pipeline.py` exits with 0 on success, 1 if a *stop* data test failed (the
 warehouse keeps its previous version), 2 on any other error. Each run writes

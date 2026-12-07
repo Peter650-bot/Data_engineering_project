@@ -1,4 +1,4 @@
-"""Crop docs/figures/dashboard.png into page-sized panels for the report and slides."""
+"""Crop docs/figures/dashboard.png into page-sized panels for the report and the presentation."""
 from pathlib import Path
 
 from PIL import Image
